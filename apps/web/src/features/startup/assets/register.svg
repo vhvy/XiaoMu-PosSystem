@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 128" fill="none">
+  <defs>
+    <linearGradient id="case" x2="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#cadcf7"/>
+    </linearGradient>
+    <linearGradient id="screen" x2="1" y2="1">
+      <stop stop-color="#3d91e6"/>
+      <stop offset="1" stop-color="#185ba9"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="89" cy="115" rx="82" ry="6" fill="#25446f" opacity=".14"/>
+  <g stroke="#294c7a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Customer display and receipt -->
+    <rect x="123" y="26" width="8" height="57" fill="#9db8da"/>
+    <rect x="103" y="10" width="48" height="24" rx="3" fill="#416699"/>
+    <path d="M110 16h34v12h-34z" fill="#19395f"/>
+    <path d="M118 22h3m4 0h3m5 0h4" stroke="#95eedf"/>
+    <path d="M33 45V9l5 3 5-3 5 3 5-3 5 3 5-3v36z" fill="#fff"/>
+    <path d="M40 20h16m-16 6h10" stroke="#91afd1" stroke-width="2"/>
+    <!-- Touchscreen -->
+    <rect x="29" y="33" width="87" height="55" rx="5" fill="#355c8f"/>
+    <rect x="36" y="40" width="73" height="40" rx="2" fill="url(#screen)"/>
+    <path d="M59 50h5l4 15h17l4-11H65m5 5h16" stroke="#fff" stroke-width="2.7"/>
+    <path d="M71 70h.1m11.9 0h.1" stroke="#ffdc98" stroke-width="5"/>
+    <!-- Cash drawer and keypad -->
+    <path d="M27 83h95l11 13H16z" fill="url(#case)"/>
+    <path d="M37 89h7m5 0h7m5 0h7m5 0h7" stroke="#7397be" stroke-width="3"/>
+    <path d="M96 89h13" stroke="#1764b5" stroke-width="4"/>
+    <rect x="16" y="96" width="117" height="18" rx="3" fill="url(#case)"/>
+    <path d="M50 103h47" stroke-width="4"/>
+    <circle cx="119" cy="105" r="2" fill="#355c8f" stroke="none"/>
+    <!-- Handheld scanner -->
+    <path d="m138 70 9-3 11 37-12 2z" fill="#698fc3"/>
+    <path d="m135 72 6 14 6-4-3-12" fill="#ffbc54"/>
+    <path d="m125 55 20-7q7-2 11 5l6 11-17 11-13 1z" fill="url(#case)"/>
+    <path d="m127 54 8 21-8 3-8-21z" fill="#ffbd54"/>
+    <path d="M143 103h14l9 7v4h-32v-4z" fill="#4f78ae"/>
+  </g>
+</svg>

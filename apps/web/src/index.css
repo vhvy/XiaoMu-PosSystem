@@ -1,0 +1,190 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans:
+    "Segoe UI", "Microsoft YaHei UI", "PingFang SC", "Geist Variable",
+    sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-frame: var(--frame);
+  --color-menubar: var(--menubar);
+  --color-toolbar: var(--toolbar);
+  --color-panel-title: var(--panel-title);
+  --color-panel-title-foreground: var(--panel-title-foreground);
+  --color-statusbar: var(--statusbar);
+  --color-statusbar-foreground: var(--statusbar-foreground);
+  --color-tab: var(--tab);
+  --color-tab-foreground: var(--tab-foreground);
+  --color-tab-active: var(--tab-active);
+  --color-tab-active-foreground: var(--tab-active-foreground);
+  --color-row-selected: var(--row-selected);
+  --color-amount: var(--amount);
+  --spacing-control: var(--control-height);
+  --spacing-toolbar: 46px;
+  --spacing-statusbar: 26px;
+  --spacing-panel-title: var(--panel-title-height);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --radius: 2px;
+  --control-height: 32px;
+  --panel-title-height: 35px;
+  --background: #f1f5fb;
+  --foreground: #1b293e;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
+  --primary: #1764b5;
+  --primary-foreground: #ffffff;
+  --secondary: #e6eefb;
+  --secondary-foreground: #213f6b;
+  --muted: #edf3fc;
+  --muted-foreground: #51647e;
+  --accent: #dcecff;
+  --accent-foreground: #153968;
+  --destructive: #b72f38;
+  --destructive-foreground: #ffffff;
+  --border: #c4cfe1;
+  --input: #879dbf;
+  --ring: #1966b2;
+  --frame: #5c6d97;
+  --menubar: #ced9f1;
+  --toolbar: #dbe4f6;
+  --panel-title: #405887;
+  --panel-title-foreground: #ffffff;
+  --statusbar: #405887;
+  --statusbar-foreground: #ffffff;
+  --tab: #546da0;
+  --tab-foreground: #ffffff;
+  --tab-active: #ffdc98;
+  --tab-active-foreground: #1b293e;
+  --row-selected: #e7f1ff;
+  --amount: #1459aa;
+  --sidebar: var(--muted);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+}
+
+/* 在 html 或 body 上设置 data-app，使通过 Portal 渲染的弹窗也继承尺寸。 */
+[data-app="cashier"] {
+  --control-height: 40px;
+  --panel-title-height: 37px;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #192334;
+  --foreground: #e8eef8;
+  --card: #202d42;
+  --card-foreground: var(--foreground);
+  --popover: #24334b;
+  --popover-foreground: var(--foreground);
+  --primary: #87bcff;
+  --primary-foreground: #102541;
+  --secondary: #314564;
+  --secondary-foreground: #e1ecff;
+  --muted: #283852;
+  --muted-foreground: #afc1d9;
+  --accent: #324f77;
+  --accent-foreground: #f0f6ff;
+  --destructive: #ff929a;
+  --destructive-foreground: #381217;
+  --border: #405574;
+  --input: #7189ab;
+  --ring: #86bcff;
+  --frame: #131e31;
+  --menubar: #2a3b58;
+  --toolbar: #263650;
+  --panel-title: #314c78;
+  --statusbar: #263f67;
+  --tab: #384f78;
+  --row-selected: #2c476c;
+  --amount: #94c5ff;
+  --sidebar: var(--muted);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  #root {
+    min-width: 800px;
+    min-height: 600px;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
