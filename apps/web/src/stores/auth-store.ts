@@ -3,7 +3,7 @@ import { persist } from "zustand/middleware";
 
 export interface UserInfo {
   uid: number;
-  userName: string;
+  username: string;
   name: string;
 }
 
