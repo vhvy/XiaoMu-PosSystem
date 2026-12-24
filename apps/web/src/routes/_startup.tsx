@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useMatchRoute } from "@tanstack/react-router";
 import { StartupLayout } from "#feat/startup/startup-layout.tsx";
 
 export const Route = createFileRoute("/_startup")({
@@ -6,8 +6,10 @@ export const Route = createFileRoute("/_startup")({
 });
 
 function StartupRoute() {
+  const matchRoute = useMatchRoute();
+
   return (
-    <StartupLayout>
+    <StartupLayout showConnection={!matchRoute({ to: "/setup" })}>
       <Outlet />
     </StartupLayout>
   );

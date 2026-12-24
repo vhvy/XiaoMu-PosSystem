@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from "./routes/__root"
 import { Route as StartupRouteImport } from "./routes/_startup"
+import { Route as AdminRouteRouteImport } from "./routes/admin/route"
+import { Route as PosRouteRouteImport } from "./routes/pos/route"
 import { Route as StartupIndexRouteImport } from "./routes/_startup/index"
 import { Route as StartupSetupRouteImport } from "./routes/_startup/setup"
 import { Route as AdminAuthRouteImport } from "./routes/admin/_auth"
@@ -23,6 +25,16 @@ const StartupRoute = StartupRouteImport.update({
   id: "/_startup",
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRouteRoute = AdminRouteRouteImport.update({
+  id: "/admin",
+  path: "/admin",
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PosRouteRoute = PosRouteRouteImport.update({
+  id: "/pos",
+  path: "/pos",
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StartupIndexRoute = StartupIndexRouteImport.update({
   id: "/",
   path: "/",
@@ -34,24 +46,22 @@ const StartupSetupRoute = StartupSetupRouteImport.update({
   getParentRoute: () => StartupRoute,
 } as any)
 const AdminAuthRoute = AdminAuthRouteImport.update({
-  id: "/admin/_auth",
-  path: "/admin",
-  getParentRoute: () => rootRouteImport,
+  id: "/_auth",
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
-  id: "/admin/login",
-  path: "/admin/login",
-  getParentRoute: () => rootRouteImport,
+  id: "/login",
+  path: "/login",
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const PosAuthRoute = PosAuthRouteImport.update({
-  id: "/pos/_auth",
-  path: "/pos",
-  getParentRoute: () => rootRouteImport,
+  id: "/_auth",
+  getParentRoute: () => PosRouteRoute,
 } as any)
 const PosLoginRoute = PosLoginRouteImport.update({
-  id: "/pos/login",
-  path: "/pos/login",
-  getParentRoute: () => rootRouteImport,
+  id: "/login",
+  path: "/login",
+  getParentRoute: () => PosRouteRoute,
 } as any)
 const AdminAuthIndexRoute = AdminAuthIndexRouteImport.update({
   id: "/",
@@ -65,25 +75,27 @@ const PosAuthIndexRoute = PosAuthIndexRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
+  "/admin": typeof AdminRouteRouteWithChildren
+  "/pos": typeof PosRouteRouteWithChildren
   "/": typeof StartupIndexRoute
   "/setup": typeof StartupSetupRoute
-  "/admin": typeof AdminAuthRouteWithChildren
   "/admin/login": typeof AdminLoginRoute
-  "/pos": typeof PosAuthRouteWithChildren
   "/pos/login": typeof PosLoginRoute
   "/admin/": typeof AdminAuthIndexRoute
   "/pos/": typeof PosAuthIndexRoute
 }
 export interface FileRoutesByTo {
+  "/admin": typeof AdminAuthIndexRoute
+  "/pos": typeof PosAuthIndexRoute
   "/setup": typeof StartupSetupRoute
   "/admin/login": typeof AdminLoginRoute
   "/pos/login": typeof PosLoginRoute
   "/": typeof StartupIndexRoute
-  "/admin": typeof AdminAuthIndexRoute
-  "/pos": typeof PosAuthIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  "/admin": typeof AdminRouteRouteWithChildren
+  "/pos": typeof PosRouteRouteWithChildren
   "/_startup": typeof StartupRouteWithChildren
   "/_startup/setup": typeof StartupSetupRoute
   "/admin/_auth": typeof AdminAuthRouteWithChildren
@@ -97,18 +109,20 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | "/admin"
+    | "/pos"
     | "/"
     | "/setup"
-    | "/admin"
     | "/admin/login"
-    | "/pos"
     | "/pos/login"
     | "/admin/"
     | "/pos/"
   fileRoutesByTo: FileRoutesByTo
-  to: "/setup" | "/admin/login" | "/pos/login" | "/" | "/admin" | "/pos"
+  to: "/admin" | "/pos" | "/setup" | "/admin/login" | "/pos/login" | "/"
   id:
     | "__root__"
+    | "/admin"
+    | "/pos"
     | "/_startup"
     | "/_startup/setup"
     | "/admin/_auth"
@@ -121,11 +135,9 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  AdminRouteRoute: typeof AdminRouteRouteWithChildren
+  PosRouteRoute: typeof PosRouteRouteWithChildren
   StartupRoute: typeof StartupRouteWithChildren
-  AdminAuthRoute: typeof AdminAuthRouteWithChildren
-  AdminLoginRoute: typeof AdminLoginRoute
-  PosAuthRoute: typeof PosAuthRouteWithChildren
-  PosLoginRoute: typeof PosLoginRoute
 }
 
 declare module "@tanstack/react-router" {
@@ -135,6 +147,20 @@ declare module "@tanstack/react-router" {
       path: ""
       fullPath: "/"
       preLoaderRoute: typeof StartupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    "/admin": {
+      id: "/admin"
+      path: "/admin"
+      fullPath: "/admin"
+      preLoaderRoute: typeof AdminRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    "/pos": {
+      id: "/pos"
+      path: "/pos"
+      fullPath: "/pos"
+      preLoaderRoute: typeof PosRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     "/_startup/": {
@@ -153,31 +179,31 @@ declare module "@tanstack/react-router" {
     }
     "/admin/_auth": {
       id: "/admin/_auth"
-      path: "/admin"
+      path: ""
       fullPath: "/admin"
       preLoaderRoute: typeof AdminAuthRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     "/admin/login": {
       id: "/admin/login"
-      path: "/admin/login"
+      path: "/login"
       fullPath: "/admin/login"
       preLoaderRoute: typeof AdminLoginRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     "/pos/_auth": {
       id: "/pos/_auth"
-      path: "/pos"
+      path: ""
       fullPath: "/pos"
       preLoaderRoute: typeof PosAuthRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof PosRouteRoute
     }
     "/pos/login": {
       id: "/pos/login"
-      path: "/pos/login"
+      path: "/login"
       fullPath: "/pos/login"
       preLoaderRoute: typeof PosLoginRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof PosRouteRoute
     }
     "/admin/_auth/": {
       id: "/admin/_auth/"
@@ -196,19 +222,6 @@ declare module "@tanstack/react-router" {
   }
 }
 
-interface StartupRouteChildren {
-  StartupSetupRoute: typeof StartupSetupRoute
-  StartupIndexRoute: typeof StartupIndexRoute
-}
-
-const StartupRouteChildren: StartupRouteChildren = {
-  StartupSetupRoute: StartupSetupRoute,
-  StartupIndexRoute: StartupIndexRoute,
-}
-
-const StartupRouteWithChildren =
-  StartupRoute._addFileChildren(StartupRouteChildren)
-
 interface AdminAuthRouteChildren {
   AdminAuthIndexRoute: typeof AdminAuthIndexRoute
 }
@@ -219,6 +232,20 @@ const AdminAuthRouteChildren: AdminAuthRouteChildren = {
 
 const AdminAuthRouteWithChildren = AdminAuthRoute._addFileChildren(
   AdminAuthRouteChildren,
+)
+
+interface AdminRouteRouteChildren {
+  AdminAuthRoute: typeof AdminAuthRouteWithChildren
+  AdminLoginRoute: typeof AdminLoginRoute
+}
+
+const AdminRouteRouteChildren: AdminRouteRouteChildren = {
+  AdminAuthRoute: AdminAuthRouteWithChildren,
+  AdminLoginRoute: AdminLoginRoute,
+}
+
+const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
+  AdminRouteRouteChildren,
 )
 
 interface PosAuthRouteChildren {
@@ -232,12 +259,37 @@ const PosAuthRouteChildren: PosAuthRouteChildren = {
 const PosAuthRouteWithChildren =
   PosAuthRoute._addFileChildren(PosAuthRouteChildren)
 
-const rootRouteChildren: RootRouteChildren = {
-  StartupRoute: StartupRouteWithChildren,
-  AdminAuthRoute: AdminAuthRouteWithChildren,
-  AdminLoginRoute: AdminLoginRoute,
+interface PosRouteRouteChildren {
+  PosAuthRoute: typeof PosAuthRouteWithChildren
+  PosLoginRoute: typeof PosLoginRoute
+}
+
+const PosRouteRouteChildren: PosRouteRouteChildren = {
   PosAuthRoute: PosAuthRouteWithChildren,
   PosLoginRoute: PosLoginRoute,
+}
+
+const PosRouteRouteWithChildren = PosRouteRoute._addFileChildren(
+  PosRouteRouteChildren,
+)
+
+interface StartupRouteChildren {
+  StartupSetupRoute: typeof StartupSetupRoute
+  StartupIndexRoute: typeof StartupIndexRoute
+}
+
+const StartupRouteChildren: StartupRouteChildren = {
+  StartupSetupRoute: StartupSetupRoute,
+  StartupIndexRoute: StartupIndexRoute,
+}
+
+const StartupRouteWithChildren =
+  StartupRoute._addFileChildren(StartupRouteChildren)
+
+const rootRouteChildren: RootRouteChildren = {
+  AdminRouteRoute: AdminRouteRouteWithChildren,
+  PosRouteRoute: PosRouteRouteWithChildren,
+  StartupRoute: StartupRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

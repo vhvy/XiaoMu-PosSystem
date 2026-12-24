@@ -4,7 +4,10 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "exports": {
-    ".": "./index.ts"
+    "./schema": "./src/schema/index.ts"
   },
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "zod": "catalog:"
+  }
 }

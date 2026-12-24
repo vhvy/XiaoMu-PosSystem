@@ -1,8 +1,10 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { AppShell } from "#comp/layout/app-shell.tsx";
+import { ServerStatus } from "#feat/connection/server-status.tsx";
 
 interface StartupLayoutProps {
   children: ReactNode;
+  showConnection: boolean;
 }
 
 function formatLocalDateTime(date: Date) {
@@ -27,11 +29,18 @@ function Clock() {
   );
 }
 
-export const StartupLayout = ({ children }: StartupLayoutProps) => {
+export const StartupLayout = ({ children, showConnection }: StartupLayoutProps) => {
   return (
     <AppShell
       titleBar={{ storeName: "欢欢便利店" }}
-      statusBar={{ right: <Clock /> }}
+      statusBar={{
+        right: (
+          <>
+            {showConnection && <ServerStatus />}
+            <Clock />
+          </>
+        )
+      }}
     >
       {children}
     </AppShell>

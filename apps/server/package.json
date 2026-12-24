@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "bun run --hot src/index.ts",
+    "dev": "bun --cwd ../.. --env-file=apps/server/.env --hot apps/server/src/index.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push",
@@ -29,6 +29,7 @@
     "tsx": "^4.23.16"
   },
   "dependencies": {
+    "@repo/shared": "workspace:*",
     "dotenv": "^18.0.10",
     "drizzle-orm": "1.0.0-rc.6",
     "hono": "catalog:",

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { StatusBar, type StatusBarProps } from "./status-bar";
 import { TitleBar, type TitleBarProps } from "./title-bar";
+import { Toaster } from "#comp/ui/sonner.tsx";
 
 export interface AppShellProps {
   titleBar?: TitleBarProps;
@@ -17,6 +18,7 @@ export const AppShell = ({ titleBar, statusBar, children }: AppShellProps) => {
         {children}
       </main>
 
+      <Toaster position="top-right" />
       <StatusBar {...statusBar} />
     </div>
   );

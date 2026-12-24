@@ -1,9 +1,7 @@
+import { AdminLogin } from "#feat/admin/admin-login.tsx";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/admin/login")({
-  component: RouteComponent,
+  component: AdminLogin,
 });
 
-function RouteComponent() {
-  return <div>Hello "/admin/login"!</div>;
-}

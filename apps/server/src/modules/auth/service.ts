@@ -1,8 +1,8 @@
 import { users } from "#db/user.ts";
 import { db } from "#src/db/index.ts";
 import { and, eq } from "drizzle-orm";
-import type { LoginType } from "./schema";
 import { hashPassword, verifyPassword } from "#libs/password.ts";
+import type { LoginType } from "@repo/shared/schema";
 
 const dummpHash = hashPassword(crypto.randomUUID());
 

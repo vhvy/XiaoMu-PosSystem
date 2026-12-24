@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { defineHandler } from "hono/handler";
-import { loginSchema } from "./schema";
+import { loginSchema } from "@repo/shared/schema";
 import { verifyCredentials } from "./service";
 
 
