@@ -3,7 +3,10 @@
   "version": "2.0.0",
   "description": "",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck"
   },
   "keywords": [],
   "author": "vhvy",
@@ -25,6 +28,7 @@
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.0",
     "jiti": "^2.7.0",
+    "turbo": "^2.11.17",
     "typescript-eslint": "^8.75.0"
   }
 }
