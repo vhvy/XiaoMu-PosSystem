@@ -1,8 +1,10 @@
 import { AdminLayout } from "#src/features/admin/admin-layout.tsx";
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Outlet, Navigate } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/admin")({
   component: AdminLayoutRoute,
+
+  notFoundComponent: () => <Navigate to="/admin" replace />
 });
 
 function AdminLayoutRoute() {
@@ -12,4 +14,3 @@ function AdminLayoutRoute() {
     </AdminLayout>
   );
 }
-

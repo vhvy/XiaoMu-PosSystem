@@ -1,6 +1,16 @@
-import { createFileRoute, Navigate, Outlet } from "@tanstack/react-router";
+import { useAuthStore } from "#src/stores/auth-store.ts";
+import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/admin/_auth")({
-  component: Outlet,
-  notFoundComponent: () => <Navigate to="/admin" replace />
+  beforeLoad(ctx) {
+    if (!useAuthStore.getState().isLoggedIn()) {
+      throw redirect({
+        to: "/admin/login",
+        search: {
+          redirect: ctx.location.href
+        }
+      });
+    }
+  },
+  component: Outlet
 });

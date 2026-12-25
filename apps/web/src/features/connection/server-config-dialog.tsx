@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type SubmitEvent } from "react";
 import { Globe, Monitor, Radio, Server, ServerCog, Settings } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "#comp/ui/button.tsx";
@@ -55,9 +55,9 @@ export function ServerConfigDialog() {
   const serverUrl = useConfigStore(s => s.serverUrl);
   const setServerUrl = useConfigStore(s => s.setServerUrl);
 
-  function handleSubmit(event: SubmitEvent) {
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (useAuthStore.getState().token) return;
+    if (useAuthStore.getState().isLoggedIn()) return;
 
     const value = inputRef.current?.value.trim() ?? "";
     const url = parseServerUrl(value);

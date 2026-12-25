@@ -16,7 +16,7 @@ export const roleTypeEnum = xiaomu.enum("role_type", [
 export type RoleType = typeof roleTypeEnum.enumValues[number];
 
 export const users = xiaomu.table("users", {
-  id: integer("id")
+  id: integer()
     .primaryKey()
     .generatedAlwaysAsIdentity(),
 

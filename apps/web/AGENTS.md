@@ -19,7 +19,7 @@
 
 - 跨目录导入优先使用 `package.json` 中的 `#src/*`、`#feat/*`、`#comp/*` 和 `#libs/*`，沿用现有的显式扩展名。仅导入类型时使用 `import type`。
 - 优先复用 `src/components/ui/` 下的基础组件。新增组件遵循 `components.json` 的 shadcn 配置，使用 Tailwind CSS 和 `src/index.css` 中的主题变量。
-- 跨页面状态放在 `src/stores/`，使用 Zustand。认证状态由 `auth-store.ts` 管理，当前只持久化 `token`。处理刷新和退出时，分别检查用户资料与权限的恢复和清空行为。
+- 跨页面状态放在 `src/stores/`，使用 Zustand。认证状态由 `auth-store.ts` 管理，当前只持久化 `session`。处理刷新和退出时，分别检查用户资料与权限的恢复和清空行为。
 
 ## 开发与验证
 

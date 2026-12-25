@@ -6,6 +6,17 @@
       "persistent": true,
       "cache": false
     },
+    "dev:types": {
+      "persistent": true,
+      "cache": false
+    },
+    "@repo/web#dev": {
+      "with": [
+        "@repo/server#dev:types"
+      ],
+      "persistent": true,
+      "cache": false
+    },
     "build": {
       "dependsOn": [
         "^build"

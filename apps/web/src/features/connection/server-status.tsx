@@ -14,7 +14,7 @@ const indicators = {
 export function ServerStatus() {
   const status = useConnectionStore(s => s.status);
   const serverUrl = useConfigStore(s => s.serverUrl);
-  const isLoggedIn = useAuthStore(s => !!s.token);
+  const isLoggedIn = useAuthStore(s => s.isLoggedIn());
   const indicator = serverUrl
     ? indicators[status]
     : { text: "未配置服务器", color: "bg-slate-300" };

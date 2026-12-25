@@ -7,30 +7,52 @@ export interface UserInfo {
   name: string;
 }
 
+export interface Session {
+  token: string;
+  expiresAt: number;
+}
+
 interface AuthState {
-  token: string | null;
+  session: Session | null;
   user: UserInfo | null;
   permissions: string[];
 
-  setToken: (token: string) => void;
+  isLoggedIn: () => boolean;
+  setSession: (session: Session) => void;
   setProfile: (user: UserInfo, permissions: string[]) => void;
+  setAuth: (session: Session, user: UserInfo, permissions: string[]) => void;
   logout: () => void;
 }
 
 export const useAuthStore = create<AuthState>()(
   persist(
-    set => ({
-      token: null,
+    (set, get) => ({
+      session: null,
       user: null,
       permissions: [],
 
-      setToken: token => set({ token }),
+      isLoggedIn: () => {
+        const { session } = get();
+
+        return !!session
+          && typeof session.token === "string"
+          && !!session.token
+          && Date.now() < session.expiresAt;
+      },
+      setSession: session => set({ session }),
       setProfile: (user, permissions) => set({ user, permissions }),
-      logout: () => set({ token: null, user: null, permissions: [] })
+      setAuth: (session, user, permissions) => set({ session, user, permissions }),
+      logout: () => set({ session: null, user: null, permissions: [] })
     }),
     {
       name: "pos-auth-storage",
-      partialize: s => ({ token: s.token })
+      partialize: s => ({ session: s.session }),
+      onRehydrateStorage: () => (state, error) => {
+        if (error || !state) return;
+        if (state.session && !state.isLoggedIn()) {
+          state.logout();
+        }
+      },
     }
   )
 );

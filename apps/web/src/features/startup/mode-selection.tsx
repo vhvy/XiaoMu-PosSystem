@@ -8,13 +8,13 @@ const modes = [
     title: "收银端",
     features: ["扫码收银", "挂单取单", "会员结算"],
     illustration: register,
-    to: "/pos/login",
+    to: "/pos",
   },
   {
     title: "管理端",
     features: ["商品管理", "库存盘点", "销售报表"],
     illustration: dashboard,
-    to: "/admin/login",
+    to: "/admin",
   },
 ] as const;
 

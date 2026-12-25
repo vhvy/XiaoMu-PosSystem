@@ -1,5 +1,8 @@
 import z from "zod";
 
+export const CLIENT_TYPES = ["admin", "pos"] as const;
+export type ClientType = (typeof CLIENT_TYPES)[number];
+
 export const loginSchema = z.object({
   username: z.string({ error: "请输入用户名" })
     .trim()
@@ -9,7 +12,7 @@ export const loginSchema = z.object({
   password: z.string({ error: "请输入密码" })
     .min(1, "请输入密码"),
 
-  clientType: z.enum(["pos", "admin"], {
+  clientType: z.enum(CLIENT_TYPES, {
     error: "请选择客户端类型"
   })
 });

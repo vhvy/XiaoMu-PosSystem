@@ -5,28 +5,32 @@
   "type": "module",
   "scripts": {
     "dev": "bun --cwd ../.. --env-file=apps/server/.env --hot apps/server/src/index.ts",
+    "dev:types": "tsc -p tsconfig.build.json --watch",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
-    "db:seed": "bun run src/db/seed.ts"
+    "db:seed": "bun run src/db/seed.ts",
+    "build": "tsc -p tsconfig.build.json"
   },
   "imports": {
     "#src/*": "./src/*",
     "#db/*": "./src/db/schema/*",
     "#auth/*": "./src/modules/auth/*",
-    "#libs/*": "./src/libs/*"
+    "#libs/*": "./src/libs/*",
+    "#config/*": "./src/config/*"
   },
   "exports": {
     "./rpc": {
-      "types": "./src/rpc.ts"
+      "types": "./dist/rpc.d.ts"
     }
   },
   "devDependencies": {
     "@hono/cli": "^1.0.0",
     "@types/bun": "latest",
     "drizzle-kit": "1.0.0-rc.6",
-    "tsx": "^4.23.16"
+    "tsx": "^4.23.16",
+    "typescript": "catalog:"
   },
   "dependencies": {
     "@repo/shared": "workspace:*",

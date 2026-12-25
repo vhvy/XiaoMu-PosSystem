@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { loginSchema } from "@repo/shared/schema";
-import { Link } from "@tanstack/react-router";
+import { getRouteApi, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Eye, EyeOff, LockKeyhole, LogIn, ShieldUser, UserRound } from "lucide-react";
 import { useAppForm } from "#comp/form/use-app-form.ts";
 import { Button } from "#comp/ui/button.tsx";
@@ -8,15 +8,22 @@ import { InputGroupButton } from "#comp/ui/input-group.tsx";
 import dashboard from "#feat/startup/assets/dashboard.svg";
 import { useLogin } from "#feat/auth/use-login.ts";
 import { toast } from "sonner";
+import { useAuthStore } from "#src/stores/auth-store.ts";
 
 const adminLoginSchema = loginSchema.pick({
   username: true,
   password: true
 });
 
+const routeApi = getRouteApi("/admin/login");
+
 export const AdminLogin = () => {
   const [showPassword, setShowPassword] = useState(false);
+  const setAuth = useAuthStore(s => s.setAuth);
   const login = useLogin();
+  const routeSearch = routeApi.useSearch();
+  const navigate = useNavigate();
+
   const form = useAppForm({
     defaultValues: {
       username: "",
@@ -33,7 +40,11 @@ export const AdminLogin = () => {
         clientType: "admin"
       });
 
+      setAuth(data.session, data.user, []);
 
+      navigate({
+        to: routeSearch.redirect ?? "/admin"
+      });
     }
   });
 

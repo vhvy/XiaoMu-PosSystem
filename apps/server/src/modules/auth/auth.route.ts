@@ -1,7 +1,8 @@
 import { Hono } from "hono";
 import { defineHandler } from "hono/handler";
 import { loginSchema } from "@repo/shared/schema";
-import { verifyCredentials } from "./service";
+import { login } from "./service";
+import { sessionAuth } from "#src/middleware/auth.ts";
 
 
 export const authRoutes = new Hono()
@@ -10,15 +11,24 @@ export const authRoutes = new Hono()
     defineHandler({
       json: loginSchema
     })(async (c, { json }) => {
-      const user = await verifyCredentials(json);
-      if (!user) {
+      const result = await login(json);
+      if (!result) {
         return c.json({
-          message: "用户名或密码名错误"
+          message: "用户名或密码错误"
         }, 401);
       }
 
-      return c.json({
-        user
-      }, 200);
+      return c.json(result, 200);
     })
+  )
+  .use("*", sessionAuth())
+  .get(
+    "/me",
+    async (c) => {
+      const { user, clientType } = c.var.auth;
+      return c.json({
+        user,
+        clientType
+      }, 200);
+    }
   );
