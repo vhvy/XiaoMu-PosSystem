@@ -17,6 +17,7 @@
     "#src/*": "./src/*",
     "#db/*": "./src/db/schema/*",
     "#auth/*": "./src/modules/auth/*",
+    "#store/*": "./src/modules/store/*",
     "#libs/*": "./src/libs/*",
     "#config/*": "./src/config/*"
   },
