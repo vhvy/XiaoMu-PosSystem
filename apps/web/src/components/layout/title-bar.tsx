@@ -1,12 +1,63 @@
-import type { ReactNode } from "react";
-import { Store } from "lucide-react";
+import { useRef, type ReactNode } from "react";
+import { ChevronDown, LogOut, Store, UserRound } from "lucide-react";
+import { useConfirm } from "#stores/confirm-store.ts";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger
+} from "#comp/ui/dropdown-menu.tsx";
 import { WindowControls } from "./window-controls";
+
+interface UserMenuProps {
+  name: string;
+  onLogout: () => void;
+}
+
+function UserMenu({ name, onLogout }: UserMenuProps) {
+  const confirm = useConfirm();
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  async function handleLogout() {
+    const confirmed = await confirm({
+      title: "确认注销",
+      description: "确定要注销吗？",
+      icon: <LogOut aria-hidden />,
+      confirmText: "确认注销",
+      finalFocus: triggerRef
+    });
+
+    if (confirmed) onLogout();
+  }
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={<button ref={triggerRef} type="button" />}
+        data-slot="title-bar-user-menu"
+        openOnHover
+        closeDelay={150}
+        className="flex h-7 items-center gap-1.5 rounded-md px-2 text-[13px] outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring aria-expanded:bg-accent [-webkit-app-region:no-drag]"
+      >
+        <UserRound aria-hidden className="size-4 text-amount" />
+        <span className="max-w-[min(8rem,15vw)] truncate">{name}</span>
+        <ChevronDown aria-hidden className="size-3.5 text-muted-foreground" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="min-w-32">
+        <DropdownMenuItem onClick={handleLogout}>
+          <LogOut aria-hidden />
+          注销
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
 
 export interface TitleBarProps {
   title?: string;
   menu?: ReactNode;
   storeName?: string;
-  userMenu?: ReactNode;
+  userMenu?: UserMenuProps;
 }
 
 export const TitleBar = ({
@@ -54,14 +105,7 @@ export const TitleBar = ({
             {store}
           </span>
         </span>
-        {userMenu && (
-          <div
-            data-slot="title-bar-user-menu"
-            className="flex items-center [-webkit-app-region:no-drag]"
-          >
-            {userMenu}
-          </div>
-        )}
+        {userMenu?.name && <UserMenu {...userMenu} />}
       </div>
       <WindowControls />
     </header>

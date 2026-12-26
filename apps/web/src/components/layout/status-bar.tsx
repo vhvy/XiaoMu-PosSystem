@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Clock } from "./clock";
 
 export interface StatusBarProps {
   left?: ReactNode;
@@ -22,6 +23,7 @@ export const StatusBar = ({ left, center, right }: StatusBarProps) => {
       )}
       <div className="flex min-w-0 flex-1 items-center justify-end gap-2 overflow-hidden">
         {right}
+        <Clock />
       </div>
     </footer>
   );

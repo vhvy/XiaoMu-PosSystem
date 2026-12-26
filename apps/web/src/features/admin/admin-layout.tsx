@@ -9,7 +9,6 @@ interface AdminLayoutProps {
 export const AdminLayout = ({ children }: AdminLayoutProps) => {
   return (
     <AppShell
-      titleBar={{ storeName: "欢欢便利店" }}
       statusBar={{ right: <ServerStatus /> }}
     >
       {children}
