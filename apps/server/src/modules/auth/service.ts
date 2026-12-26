@@ -30,7 +30,8 @@ async function verifyCredentials({ username, password, clientType }: LoginType) 
   return {
     uid: user.id,
     username: user.username,
-    name: user.name
+    name: user.name,
+    roleType: user.roleType
   };
 }
 

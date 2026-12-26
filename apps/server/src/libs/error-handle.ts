@@ -46,7 +46,7 @@ export const errorHandler: ErrorHandler = (err, c) => {
   }
 
   return c.json({
-    message: issues[0].message ?? "请求参数错误",
+    message: issues[0]?.message ?? "请求参数错误",
     fields: Object.fromEntries(fields)
   }, 400);
 };

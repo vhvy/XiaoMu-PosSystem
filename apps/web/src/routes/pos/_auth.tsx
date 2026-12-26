@@ -1,6 +1,7 @@
-import { createFileRoute, Navigate, Outlet } from "@tanstack/react-router";
+import { requireLogin } from "#feat/auth/login-route.ts";
+import { createFileRoute, Outlet } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/pos/_auth")({
-  component: Outlet,
-  notFoundComponent: () => <Navigate to="/pos" replace />
+  beforeLoad: ({ location }) => requireLogin("pos", location.href),
+  component: Outlet
 });

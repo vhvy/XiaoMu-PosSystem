@@ -7,13 +7,9 @@ import {
 } from "drizzle-orm/pg-core";
 
 import { xiaomu } from "./namespace";
+import { ROLE_TYPES } from "@repo/shared/schema";
 
-export const roleTypeEnum = xiaomu.enum("role_type", [
-  "admin",
-  "cashier",
-]);
-
-export type RoleType = typeof roleTypeEnum.enumValues[number];
+export const roleTypeEnum = xiaomu.enum("role_type", ROLE_TYPES);
 
 export const users = xiaomu.table("users", {
   id: integer()

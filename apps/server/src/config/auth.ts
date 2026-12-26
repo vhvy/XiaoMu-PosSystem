@@ -1,5 +1,4 @@
-import type { ClientType } from "@repo/shared/schema";
-import type { RoleType } from "#db/index.ts";
+import type { ClientType, RoleType } from "@repo/shared/schema";
 
 export const CLIENT_ALLOWED_ROLES = {
   admin: ["admin"],

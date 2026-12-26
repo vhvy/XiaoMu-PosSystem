@@ -10,7 +10,7 @@ export const createRpcClient = () => {
       const headers = new Headers();
       const authState = useAuthStore.getState();
       if (authState.isLoggedIn() && authState.session?.token) {
-        headers.set("Authorization", authState.session.token);
+        headers.set("Authorization", "Bearer " + authState.session.token);
       }
 
       return Object.fromEntries(headers);
