@@ -19,6 +19,7 @@ import { Route as AdminLoginRouteImport } from "./routes/admin/login"
 import { Route as PosAuthRouteImport } from "./routes/pos/_auth"
 import { Route as PosLoginRouteImport } from "./routes/pos/login"
 import { Route as AdminAuthIndexRouteImport } from "./routes/admin/_auth/index"
+import { Route as AdminAuthPageRouteImport } from "./routes/admin/_auth/$page"
 import { Route as PosAuthIndexRouteImport } from "./routes/pos/_auth/index"
 
 const StartupRoute = StartupRouteImport.update({
@@ -68,6 +69,11 @@ const AdminAuthIndexRoute = AdminAuthIndexRouteImport.update({
   path: "/",
   getParentRoute: () => AdminAuthRoute,
 } as any)
+const AdminAuthPageRoute = AdminAuthPageRouteImport.update({
+  id: "/$page",
+  path: "/$page",
+  getParentRoute: () => AdminAuthRoute,
+} as any)
 const PosAuthIndexRoute = PosAuthIndexRouteImport.update({
   id: "/",
   path: "/",
@@ -81,6 +87,7 @@ export interface FileRoutesByFullPath {
   "/setup": typeof StartupSetupRoute
   "/admin/login": typeof AdminLoginRoute
   "/pos/login": typeof PosLoginRoute
+  "/admin/$page": typeof AdminAuthPageRoute
   "/admin/": typeof AdminAuthIndexRoute
   "/pos/": typeof PosAuthIndexRoute
 }
@@ -91,6 +98,7 @@ export interface FileRoutesByTo {
   "/admin/login": typeof AdminLoginRoute
   "/pos/login": typeof PosLoginRoute
   "/": typeof StartupIndexRoute
+  "/admin/$page": typeof AdminAuthPageRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -103,6 +111,7 @@ export interface FileRoutesById {
   "/pos/_auth": typeof PosAuthRouteWithChildren
   "/pos/login": typeof PosLoginRoute
   "/_startup/": typeof StartupIndexRoute
+  "/admin/_auth/$page": typeof AdminAuthPageRoute
   "/admin/_auth/": typeof AdminAuthIndexRoute
   "/pos/_auth/": typeof PosAuthIndexRoute
 }
@@ -115,10 +124,18 @@ export interface FileRouteTypes {
     | "/setup"
     | "/admin/login"
     | "/pos/login"
+    | "/admin/$page"
     | "/admin/"
     | "/pos/"
   fileRoutesByTo: FileRoutesByTo
-  to: "/admin" | "/pos" | "/setup" | "/admin/login" | "/pos/login" | "/"
+  to:
+    | "/admin"
+    | "/pos"
+    | "/setup"
+    | "/admin/login"
+    | "/pos/login"
+    | "/"
+    | "/admin/$page"
   id:
     | "__root__"
     | "/admin"
@@ -130,6 +147,7 @@ export interface FileRouteTypes {
     | "/pos/_auth"
     | "/pos/login"
     | "/_startup/"
+    | "/admin/_auth/$page"
     | "/admin/_auth/"
     | "/pos/_auth/"
   fileRoutesById: FileRoutesById
@@ -212,6 +230,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof AdminAuthIndexRouteImport
       parentRoute: typeof AdminAuthRoute
     }
+    "/admin/_auth/$page": {
+      id: "/admin/_auth/$page"
+      path: "/$page"
+      fullPath: "/admin/$page"
+      preLoaderRoute: typeof AdminAuthPageRouteImport
+      parentRoute: typeof AdminAuthRoute
+    }
     "/pos/_auth/": {
       id: "/pos/_auth/"
       path: "/"
@@ -223,10 +248,12 @@ declare module "@tanstack/react-router" {
 }
 
 interface AdminAuthRouteChildren {
+  AdminAuthPageRoute: typeof AdminAuthPageRoute
   AdminAuthIndexRoute: typeof AdminAuthIndexRoute
 }
 
 const AdminAuthRouteChildren: AdminAuthRouteChildren = {
+  AdminAuthPageRoute: AdminAuthPageRoute,
   AdminAuthIndexRoute: AdminAuthIndexRoute,
 }
 
