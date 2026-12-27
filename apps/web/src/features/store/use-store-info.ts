@@ -6,7 +6,7 @@ export function useStoreInfo() {
   const serverUrl = useConfigStore(s => s.serverUrl);
 
   return useQuery({
-    queryKey: ["store", serverUrl, "info"],
+    queryKey: [serverUrl, "store", "info"],
 
     queryFn: async () => {
       const rpc = createRpcClient();

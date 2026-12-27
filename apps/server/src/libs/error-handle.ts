@@ -4,7 +4,7 @@ import z from "zod";
 
 const validationCause = z.object({
   issues: z.array(z.object({
-    slot: z.literal("json"),
+    slot: z.enum(["json", "query", "param"]),
     issues: z.array(z.object({
       path: z.array(z.union([
         z.string(),

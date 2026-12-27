@@ -20,6 +20,8 @@ import { Route as PosAuthRouteImport } from "./routes/pos/_auth"
 import { Route as PosLoginRouteImport } from "./routes/pos/login"
 import { Route as AdminAuthIndexRouteImport } from "./routes/admin/_auth/index"
 import { Route as AdminAuthPageRouteImport } from "./routes/admin/_auth/$page"
+import { Route as AdminAuthStoreRouteImport } from "./routes/admin/_auth/store"
+import { Route as AdminAuthUsersRouteImport } from "./routes/admin/_auth/users"
 import { Route as PosAuthIndexRouteImport } from "./routes/pos/_auth/index"
 
 const StartupRoute = StartupRouteImport.update({
@@ -74,6 +76,16 @@ const AdminAuthPageRoute = AdminAuthPageRouteImport.update({
   path: "/$page",
   getParentRoute: () => AdminAuthRoute,
 } as any)
+const AdminAuthStoreRoute = AdminAuthStoreRouteImport.update({
+  id: "/store",
+  path: "/store",
+  getParentRoute: () => AdminAuthRoute,
+} as any)
+const AdminAuthUsersRoute = AdminAuthUsersRouteImport.update({
+  id: "/users",
+  path: "/users",
+  getParentRoute: () => AdminAuthRoute,
+} as any)
 const PosAuthIndexRoute = PosAuthIndexRouteImport.update({
   id: "/",
   path: "/",
@@ -88,6 +100,8 @@ export interface FileRoutesByFullPath {
   "/admin/login": typeof AdminLoginRoute
   "/pos/login": typeof PosLoginRoute
   "/admin/$page": typeof AdminAuthPageRoute
+  "/admin/store": typeof AdminAuthStoreRoute
+  "/admin/users": typeof AdminAuthUsersRoute
   "/admin/": typeof AdminAuthIndexRoute
   "/pos/": typeof PosAuthIndexRoute
 }
@@ -99,6 +113,8 @@ export interface FileRoutesByTo {
   "/pos/login": typeof PosLoginRoute
   "/": typeof StartupIndexRoute
   "/admin/$page": typeof AdminAuthPageRoute
+  "/admin/store": typeof AdminAuthStoreRoute
+  "/admin/users": typeof AdminAuthUsersRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -112,6 +128,8 @@ export interface FileRoutesById {
   "/pos/login": typeof PosLoginRoute
   "/_startup/": typeof StartupIndexRoute
   "/admin/_auth/$page": typeof AdminAuthPageRoute
+  "/admin/_auth/store": typeof AdminAuthStoreRoute
+  "/admin/_auth/users": typeof AdminAuthUsersRoute
   "/admin/_auth/": typeof AdminAuthIndexRoute
   "/pos/_auth/": typeof PosAuthIndexRoute
 }
@@ -125,6 +143,8 @@ export interface FileRouteTypes {
     | "/admin/login"
     | "/pos/login"
     | "/admin/$page"
+    | "/admin/store"
+    | "/admin/users"
     | "/admin/"
     | "/pos/"
   fileRoutesByTo: FileRoutesByTo
@@ -136,6 +156,8 @@ export interface FileRouteTypes {
     | "/pos/login"
     | "/"
     | "/admin/$page"
+    | "/admin/store"
+    | "/admin/users"
   id:
     | "__root__"
     | "/admin"
@@ -148,6 +170,8 @@ export interface FileRouteTypes {
     | "/pos/login"
     | "/_startup/"
     | "/admin/_auth/$page"
+    | "/admin/_auth/store"
+    | "/admin/_auth/users"
     | "/admin/_auth/"
     | "/pos/_auth/"
   fileRoutesById: FileRoutesById
@@ -237,6 +261,20 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof AdminAuthPageRouteImport
       parentRoute: typeof AdminAuthRoute
     }
+    "/admin/_auth/store": {
+      id: "/admin/_auth/store"
+      path: "/store"
+      fullPath: "/admin/store"
+      preLoaderRoute: typeof AdminAuthStoreRouteImport
+      parentRoute: typeof AdminAuthRoute
+    }
+    "/admin/_auth/users": {
+      id: "/admin/_auth/users"
+      path: "/users"
+      fullPath: "/admin/users"
+      preLoaderRoute: typeof AdminAuthUsersRouteImport
+      parentRoute: typeof AdminAuthRoute
+    }
     "/pos/_auth/": {
       id: "/pos/_auth/"
       path: "/"
@@ -249,11 +287,15 @@ declare module "@tanstack/react-router" {
 
 interface AdminAuthRouteChildren {
   AdminAuthPageRoute: typeof AdminAuthPageRoute
+  AdminAuthStoreRoute: typeof AdminAuthStoreRoute
+  AdminAuthUsersRoute: typeof AdminAuthUsersRoute
   AdminAuthIndexRoute: typeof AdminAuthIndexRoute
 }
 
 const AdminAuthRouteChildren: AdminAuthRouteChildren = {
   AdminAuthPageRoute: AdminAuthPageRoute,
+  AdminAuthStoreRoute: AdminAuthStoreRoute,
+  AdminAuthUsersRoute: AdminAuthUsersRoute,
   AdminAuthIndexRoute: AdminAuthIndexRoute,
 }
 
