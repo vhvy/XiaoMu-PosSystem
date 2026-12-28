@@ -1,4 +1,4 @@
-import type { ClientType, RoleType } from "@repo/shared/schema";
+import type { ClientType, AccountType } from "@repo/shared/schema";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
@@ -6,7 +6,8 @@ export interface UserInfo {
   uid: number;
   username: string;
   name: string;
-  roleType: RoleType;
+  accountType: AccountType;
+  isSuperAdmin: boolean;
 }
 
 export interface Session {
@@ -23,7 +24,6 @@ interface AuthState {
   isLoggedIn: () => boolean;
   setSession: (session: Session) => void;
   setProfile: (user: UserInfo, clientType: ClientType, permissions: string[]) => void;
-  setAuth: (session: Session, user: UserInfo, clientType: ClientType, permissions: string[]) => void;
   logout: () => void;
 }
 
@@ -45,7 +45,6 @@ export const useAuthStore = create<AuthState>()(
       },
       setSession: session => set({ session, user: null, clientType: null, permissions: [] }),
       setProfile: (user, clientType, permissions) => set({ user, clientType, permissions }),
-      setAuth: (session, user, clientType, permissions) => set({ session, user, clientType, permissions }),
       logout: () => set({ session: null, user: null, clientType: null, permissions: [] })
     }),
     {

@@ -1,16 +1,17 @@
 import { validateToken } from "#auth/service.ts";
-import { CLIENT_ALLOWED_ROLES } from "#src/config/auth.ts";
+import { CLIENT_ALLOWED_ACCOUNT_TYPES } from "#src/config/auth.ts";
+import type { PermissionCode } from "@repo/shared/constants";
 import type { ClientType } from "@repo/shared/schema";
 import type { MiddlewareHandler } from "hono";
 import { bearerAuth } from "hono/bearer-auth";
 
-type AuthUser = NonNullable<
+type AuthContext = NonNullable<
   Awaited<ReturnType<typeof validateToken>>
 >;
 
 type AuthEnv = {
   Variables: {
-    auth: AuthUser
+    auth: AuthContext
   }
 };
 
@@ -40,18 +41,57 @@ export function sessionAuth() {
 
 export function requireClient(expected: ClientType): MiddlewareHandler<AuthEnv> {
   return async (c, next) => {
+    const auth = c.var.auth;
+    if (!auth || !auth.user) {
+      return c.json({
+        message: "请先登录"
+      }, 401);
+    }
     const { user, clientType } = c.var.auth;
-    if (!c.var.auth || !user) {
+
+    const allowedAccountTypes = CLIENT_ALLOWED_ACCOUNT_TYPES[expected];
+
+    if (expected !== clientType || !allowedAccountTypes.some(i => i === user.accountType)) {
+      return c.json({
+        message: "无权访问"
+      }, 403);
+    }
+
+    await next();
+  };
+}
+
+export function requirePermission(permission: PermissionCode): MiddlewareHandler<AuthEnv> {
+  return async (c, next) => {
+    const auth = c.var.auth;
+    if (!auth || !auth.user) {
       return c.json({
         message: "请先登录"
       }, 401);
     }
 
-    const allowedRoles = CLIENT_ALLOWED_ROLES[expected];
-
-    if (expected !== clientType || !allowedRoles.some(i => i === user.roleType)) {
+    if (!auth.permissions.includes(permission)) {
       return c.json({
-        message: "无权访问"
+        message: "没有该操作的权限"
+      }, 403);
+    }
+
+    await next();
+  };
+}
+
+export function requireSuperAdmin(): MiddlewareHandler<AuthEnv> {
+  return async (c, next) => {
+    const auth = c.var.auth;
+    if (!auth || !auth.user) {
+      return c.json({
+        message: "请先登录"
+      }, 401);
+    }
+
+    if (!auth.user.isSuperAdmin) {
+      return c.json({
+        message: "仅超级管理员可以执行该操作"
       }, 403);
     }
 

@@ -1,6 +1,7 @@
 import type { ErrorHandler } from "hono";
 import { HTTPException } from "hono/http-exception";
 import z from "zod";
+import { ConflictError, ForbiddenError, InvalidInputError, NotFoundError } from "./business-error.ts";
 
 const validationCause = z.object({
   issues: z.array(z.object({
@@ -16,6 +17,11 @@ const validationCause = z.object({
 });
 
 export const errorHandler: ErrorHandler = (err, c) => {
+  if (err instanceof InvalidInputError) return c.json({ message: err.message }, 400);
+  if (err instanceof ForbiddenError) return c.json({ message: err.message }, 403);
+  if (err instanceof NotFoundError) return c.json({ message: err.message }, 404);
+  if (err instanceof ConflictError) return c.json({ message: err.message }, 409);
+
   if (!(err instanceof HTTPException)) {
     console.error(err);
 

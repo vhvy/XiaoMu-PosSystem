@@ -1,0 +1,29 @@
+import type { PermissionDefinition } from "./types";
+
+export const PRODUCT = {
+  // 商品管理
+  PRODUCT_READ: {
+    code: "product:read",
+    accountType: "admin",
+    name: "查看商品",
+    module: "product",
+    description: "允许查看商品列表及商品基本信息"
+  },
+
+  PRODUCT_CREATE: {
+    code: "product:create",
+    accountType: "admin",
+    name: "新增商品",
+    module: "product",
+    description: "允许创建商品"
+  },
+
+  PRODUCT_UPDATE: {
+    code: "product:update",
+    accountType: "admin",
+    name: "编辑商品",
+    module: "product",
+    description: "允许修改商品信息"
+  }
+
+} as const satisfies Record<string, PermissionDefinition>;

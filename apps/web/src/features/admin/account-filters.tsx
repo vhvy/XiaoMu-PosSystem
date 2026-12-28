@@ -4,12 +4,12 @@ import { useAppForm } from "#comp/form/use-app-form.ts";
 import { Input } from "#comp/ui/input.tsx";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "#comp/ui/select.tsx";
 
-export type UserFilters = Pick<UserListParams, "keyword" | "roleType" | "status">;
+export type AccountFilters = Pick<UserListParams, "keyword" | "accountType" | "status">;
 
-const emptyFilters: UserFilters = { keyword: "", roleType: undefined, status: undefined };
+const emptyFilters: AccountFilters = { keyword: "", accountType: undefined, status: undefined };
 const choices = [
   {
-    name: "roleType", label: "角色",
+    name: "accountType", label: "账号类型",
     items: [
       { value: "", label: "全部" },
       { value: "admin", label: "管理员" },
@@ -26,12 +26,23 @@ const choices = [
   }
 ] as const;
 
-export function UserFilterForm({ onSearch }: { onSearch: (filters: UserFilters) => void }) {
+interface AccountFilterProps {
+  placeholder: string;
+  filters: AccountFilters;
+  onSearch: (filters: AccountFilters) => void;
+}
+
+export function AccountFilterForm({ placeholder, filters, onSearch }: AccountFilterProps) {
+  const defaults: AccountFilters = {
+    keyword: filters.keyword ?? "",
+    accountType: filters.accountType,
+    status: filters.status
+  };
   const form = useAppForm({
-    defaultValues: emptyFilters,
+    defaultValues: defaults,
     onSubmit: ({ value }) => onSearch({
       keyword: value.keyword?.trim() || undefined,
-      roleType: value.roleType,
+      accountType: value.accountType,
       status: value.status
     })
   });
@@ -40,7 +51,7 @@ export function UserFilterForm({ onSearch }: { onSearch: (filters: UserFilters) 
     <DataTableFilterForm
       onSearch={() => form.handleSubmit()}
       onReset={() => {
-        form.reset();
+        form.reset(emptyFilters);
         void form.handleSubmit();
       }}
     >
@@ -50,7 +61,7 @@ export function UserFilterForm({ onSearch }: { onSearch: (filters: UserFilters) 
             关键词
             <Input
               type="search"
-              placeholder="姓名或账号"
+              placeholder={placeholder}
               maxLength={100}
               className="w-44 xl:w-60"
               value={field.state.value}

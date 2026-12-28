@@ -1,4 +1,5 @@
 import {
+  index,
   integer,
   text,
   timestamp,
@@ -6,9 +7,7 @@ import {
 
 import { xiaomu } from "./namespace";
 import { users } from "./user";
-import { CLIENT_TYPES } from "@repo/shared/schema";
-
-export const clientTypeEnum = xiaomu.enum("client_type", CLIENT_TYPES);
+import { clientTypeEnum } from "./enum";
 
 export const sessions = xiaomu.table("sessions", {
   id: integer()
@@ -34,4 +33,7 @@ export const sessions = xiaomu.table("sessions", {
 
   expiresAt: timestamp({ withTimezone: true })
     .notNull()
-});
+}, table => [
+  index("sessions_user_id_idx")
+    .on(table.userId)
+]);

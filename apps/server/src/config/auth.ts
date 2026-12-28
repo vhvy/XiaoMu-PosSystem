@@ -1,6 +1,6 @@
-import type { ClientType, RoleType } from "@repo/shared/schema";
+import type { ClientType, AccountType } from "@repo/shared/schema";
 
-export const CLIENT_ALLOWED_ROLES = {
+export const CLIENT_ALLOWED_ACCOUNT_TYPES = {
   admin: ["admin"],
   pos: ["cashier"]
-} satisfies Record<ClientType, RoleType[]>;
+} satisfies Record<ClientType, AccountType[]>;

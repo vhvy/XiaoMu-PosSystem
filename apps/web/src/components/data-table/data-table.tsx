@@ -1,4 +1,5 @@
 import type { RowData } from "@tanstack/react-table";
+import { useLayoutEffect, useRef } from "react";
 import { LoaderCircle, SearchX } from "lucide-react";
 import { DataTableHeader } from "./data-table-header.tsx";
 import type { DataTableInstance } from "./features.ts";
@@ -9,16 +10,31 @@ interface DataTableProps<T extends RowData> {
   emptyText?: string;
   currentId?: string;
   onCurrentChange: (id: string) => void;
+  onRowDoubleClick?: (row: T) => void;
+  initialScroll?: { top: number; left: number };
+  onScroll?: (top: number, left: number) => void;
 }
 
 export function DataTable<T extends RowData>({
-  table, loading, emptyText = "暂无数据", currentId, onCurrentChange
+  table, loading, emptyText = "暂无数据", currentId, onCurrentChange, onRowDoubleClick, initialScroll, onScroll
 }: DataTableProps<T>) {
   const { rows } = table.getRowModel();
   const activeId = rows.find(row => row.id === currentId)?.id;
+  const container = useRef<HTMLDivElement>(null);
+  const restored = useRef(false);
+  useLayoutEffect(() => {
+    if (restored.current || !initialScroll || !rows.length) return;
+    container.current?.scrollTo(initialScroll);
+    restored.current = true;
+  }, [initialScroll, rows.length]);
 
   return (
-    <div className="min-h-0 flex-1 overflow-auto bg-card text-card-foreground" aria-busy={loading}>
+    <div
+      ref={container}
+      onScroll={event => onScroll?.(event.currentTarget.scrollTop, event.currentTarget.scrollLeft)}
+      className="min-h-0 flex-1 overflow-auto bg-card text-card-foreground"
+      aria-busy={loading}
+    >
       <table
         className="w-full table-fixed border-separate border-spacing-0 text-left text-[13px]"
         style={{ minWidth: table.getTotalSize() }}
@@ -35,6 +51,10 @@ export function DataTable<T extends RowData>({
                 if ((event.target as HTMLElement).closest("button,a,input,select,textarea")) return;
                 event.currentTarget.focus({ preventScroll: true });
                 onCurrentChange(row.id);
+              }}
+              onDoubleClick={event => {
+                if ((event.target as HTMLElement).closest("button,a,input,select,textarea")) return;
+                onRowDoubleClick?.(row.original);
               }}
               onKeyDown={event => {
                 if (event.target !== event.currentTarget) return;

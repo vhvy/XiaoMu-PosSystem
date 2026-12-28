@@ -4,7 +4,8 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "exports": {
-    "./schema": "./src/schema/index.ts"
+    "./schema": "./src/schema/index.ts",
+    "./constants": "./src/constants/index.ts"
   },
   "type": "module",
   "dependencies": {

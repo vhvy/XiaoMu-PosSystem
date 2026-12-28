@@ -18,7 +18,8 @@ export const Route = createFileRoute("/admin/_auth")({
     const leaf = matches.at(-1);
     const placeholder = leaf?.routeId === "/admin/_auth/$page";
     const id = leaf?.staticData.pageId ?? (placeholder ? leaf.params.page : undefined);
-    const adminPage = id && getAdminPage(id, useAuthStore.getState().permissions);
+    const { user, permissions } = useAuthStore.getState();
+    const adminPage = id && getAdminPage(id, permissions, user?.isSuperAdmin === true);
     if (!adminPage || (placeholder && id === home.id)) {
       throw redirect({ to: "/admin", replace: true });
     }

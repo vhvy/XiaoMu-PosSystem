@@ -25,7 +25,7 @@ interface LoginPageProps {
 
 export function LoginPage({ clientType, redirect, title, icon: Icon, illustration, description }: LoginPageProps) {
   const [showPassword, setShowPassword] = useState(false);
-  const setAuth = useAuthStore(s => s.setAuth);
+  const setSession = useAuthStore(s => s.setSession);
   const login = useLogin();
   const navigate = useNavigate();
 
@@ -45,7 +45,8 @@ export function LoginPage({ clientType, redirect, title, icon: Icon, illustratio
         clientType
       });
 
-      setAuth(data.session, data.user, clientType, []);
+      // 导航时由根路由统一恢复用户身份和权限。
+      setSession(data.session);
 
       await navigate({ href: redirect ?? `/${clientType}`, replace: true });
     }

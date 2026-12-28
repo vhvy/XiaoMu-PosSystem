@@ -25,9 +25,10 @@ export const authRoutes = new Hono()
   .get(
     "/me",
     async (c) => {
-      const { user, clientType } = c.var.auth;
+      const { user, clientType, permissions } = c.var.auth;
       return c.json({
         user,
+        permissions,
         clientType
       }, 200);
     }

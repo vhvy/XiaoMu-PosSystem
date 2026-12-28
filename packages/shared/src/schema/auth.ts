@@ -19,5 +19,5 @@ export const loginSchema = z.object({
 
 export type LoginType = z.infer<typeof loginSchema>;
 
-export const ROLE_TYPES = ["admin", "cashier"] as const;
-export type RoleType = (typeof ROLE_TYPES)[number];
+export const ACCOUNT_TYPES = ["admin", "cashier"] as const;
+export type AccountType = (typeof ACCOUNT_TYPES)[number];

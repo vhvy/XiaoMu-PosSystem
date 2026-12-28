@@ -1,15 +1,16 @@
 import {
   ArrowDownToLine, ArrowUpFromLine, ChartColumn, ChartNoAxesCombined, ClipboardList,
   FolderTree, History, LayoutDashboard, ListFilter, Package, ReceiptText, RotateCcw,
-  Settings, Store, UsersRound, Warehouse, type LucideIcon,
+  KeyRound, Settings, ShieldCheck, Store, UsersRound, Warehouse, type LucideIcon,
 } from "lucide-react";
+import { type PermissionCode, PERMISSIONS } from "@repo/shared/constants";
 
 export interface AdminPage {
   id: string;
   title: string;
   icon: LucideIcon;
-  // null 明确表示只要求管理端登录。业务页接入时改为服务端约定的权限码。
-  permission: string | null;
+  // superAdmin 对应服务端 requireSuperAdmin，不能通过角色授权获得。
+  permission: PermissionCode | "superAdmin" | null;
 }
 
 export interface AdminModule {
@@ -52,7 +53,9 @@ const modules = [
   {
     id: "users", label: "用户", title: "用户管理", icon: UsersRound,
     pages: [
-      { id: "users", title: "用户列表", icon: UsersRound, permission: null }
+      { id: "users", title: "用户列表", icon: UsersRound, permission: PERMISSIONS.USER_READ.code },
+      { id: "roles", title: "角色列表", icon: ShieldCheck, permission: "superAdmin" },
+      { id: "permissions", title: "权限列表", icon: KeyRound, permission: "superAdmin" }
     ]
   },
   {
@@ -72,21 +75,22 @@ const modules = [
 
 export type AdminPageId = typeof modules[number]["pages"][number]["id"];
 
-function canAccessPage(page: AdminPage, permissions: string[]) {
+function canAccessPage(page: AdminPage, permissions: string[], isSuperAdmin: boolean) {
+  if (page.permission === "superAdmin") return isSuperAdmin;
   return page.permission === null || permissions.includes(page.permission);
 }
 
-export function getAdminPage(id: string, permissions: string[]): AdminPage | undefined {
+export function getAdminPage(id: string, permissions: string[], isSuperAdmin: boolean): AdminPage | undefined {
   for (const module of modules) {
     const page = module.pages.find(page => page.id === id);
-    if (page && canAccessPage(page, permissions)) return page;
+    if (page && canAccessPage(page, permissions, isSuperAdmin)) return page;
   }
 }
 
-export function getAdminModules(permissions: string[]): AdminModule[] {
+export function getAdminModules(permissions: string[], isSuperAdmin: boolean): AdminModule[] {
   return modules.map(module => ({
     ...module,
-    pages: module.pages.filter(page => canAccessPage(page, permissions))
+    pages: module.pages.filter(page => canAccessPage(page, permissions, isSuperAdmin))
   })).filter(module => module.pages.length > 0);
 }
 

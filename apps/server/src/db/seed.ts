@@ -1,6 +1,7 @@
 import { hashPassword } from "#libs/password.ts";
 import { db } from ".";
 import { storeProfile, users } from "./schema";
+import { syncPermissions } from "./sync-permission";
 
 async function seedUsers() {
   const adminPassword = process.env.SEED_ADMIN_PASSWORD;
@@ -14,13 +15,14 @@ async function seedUsers() {
       {
         username: "admin",
         passwordHash: await hashPassword(adminPassword),
-        roleType: "admin",
-        name: "系统管理员"
+        accountType: "admin",
+        isSuperAdmin: true,
+        name: "超级管理员"
       },
       {
         username: "1001",
         passwordHash: await hashPassword("1001"),
-        roleType: "cashier",
+        accountType: "cashier",
         name: "收银员"
       }
     ])
@@ -65,6 +67,7 @@ async function seedStoreProfile() {
 }
 
 async function seed() {
+  await syncPermissions();
   await seedUsers();
   await seedStoreProfile();
 }

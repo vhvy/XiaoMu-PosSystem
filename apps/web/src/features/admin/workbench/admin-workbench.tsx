@@ -7,6 +7,7 @@ import { useAuthStore } from "#stores/auth-store.ts";
 import { getAdminModules, home, pageTarget, type AdminModule } from "../navigation.ts";
 import { SidePanel } from "./side-panel.tsx";
 import { WorkspaceTabs } from "./workspace-tabs.tsx";
+import { ListStateContext } from "./list-state.ts";
 
 function subscribeWidth(listener: () => void) {
   window.addEventListener("resize", listener);
@@ -23,13 +24,14 @@ function defaultPanelWidth() {
 export function AdminWorkbench({ active, children }: { active: string; children: ReactNode }) {
   const navigate = useNavigate();
   const permissions = useAuthStore(state => state.permissions);
-  const modules = useMemo(() => getAdminModules(permissions), [permissions]);
+  const isSuperAdmin = useAuthStore(state => state.user?.isSuperAdmin === true);
+  const modules = useMemo(() => getAdminModules(permissions, isSuperAdmin), [permissions, isSuperAdmin]);
   const pages = useMemo(() => new Map(modules.flatMap(module =>
     module.pages.map(page => [page.id, page] as const)
   )), [modules]);
   const current = modules.find(module => module.pages.some(page => page.id === active));
   const [store] = useState(() => createAdminTabs(home.id));
-  const { tabs, recent, visit, close } = useStore(store);
+  const { tabs, recent, lists, visit, close } = useStore(store);
   const [collapsed, setCollapsed] = useState(false);
   const [overlay, setOverlay] = useState(false);
   const width = useSyncExternalStore(subscribeWidth, defaultPanelWidth);
@@ -126,7 +128,7 @@ export function AdminWorkbench({ active, children }: { active: string; children:
           onClose={closeTabs}
         />
         <div ref={content} tabIndex={-1} className="min-h-0 flex-1 overflow-auto outline-none">
-          {children}
+          <ListStateContext value={lists}>{children}</ListStateContext>
         </div>
       </div>
       {floating && (

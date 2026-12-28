@@ -18,7 +18,7 @@ mock.module("../src/modules/auth/service.ts", () => ({
   validateToken: async (token: string) => {
     if (token === "expired") return null;
     return {
-      user: { roleType: token === "admin" ? "admin" : "cashier" },
+      user: { accountType: token === "admin" ? "admin" : "cashier" },
       clientType: token === "pos" ? "pos" : "admin"
     };
   }
@@ -40,12 +40,12 @@ function request(token: string, data?: object) {
 
 beforeEach(() => { rows = []; });
 
-test("读取和保存都要求有效的管理端会话及管理员角色", async () => {
+test("读取和保存都要求有效的管理端会话及账号类型", async () => {
   for (const data of [undefined, profile]) {
     expect((await request("", data)).status).toBe(401);
     expect((await request("expired", data)).status).toBe(401);
     expect((await request("pos", data)).status).toBe(403);
-    expect((await request("wrong-role", data)).status).toBe(403);
+    expect((await request("wrong-account-type", data)).status).toBe(403);
   }
   expect(rows).toHaveLength(0);
 });
