@@ -10,7 +10,7 @@
     "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
-    "db:seed": "bun run src/db/seed.ts",
+    "db:seed": "bun run src/db/seed/index.ts",
     "db:sync-permissions": "bun run src/db/sync-permission.ts",
     "test": "bun test --isolate",
     "build": "tsc -p tsconfig.build.json"

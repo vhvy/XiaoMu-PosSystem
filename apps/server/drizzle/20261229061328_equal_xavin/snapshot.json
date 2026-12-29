@@ -1,0 +1,1942 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "6077b23c-a71a-4797-a85c-c29c2441a888",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_schema",
+      "statementTarget": [
+        "schema",
+        "xiaomupos"
+      ],
+      "writes": [
+        "s|sch|xiaomupos",
+        "n|sch|xiaomupos",
+        "e|sch|xiaomupos"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "xiaomupos",
+        "account_type"
+      ],
+      "writes": [
+        "s|enum|xiaomupos.account_type",
+        "n|enum|xiaomupos.account_type",
+        "e|enum|xiaomupos.account_type",
+        "n|type|xiaomupos.account_type"
+      ],
+      "reads": [
+        "n|sch|xiaomupos"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "xiaomupos",
+        "client_type"
+      ],
+      "writes": [
+        "s|enum|xiaomupos.client_type",
+        "n|enum|xiaomupos.client_type",
+        "e|enum|xiaomupos.client_type",
+        "n|type|xiaomupos.client_type"
+      ],
+      "reads": [
+        "n|sch|xiaomupos"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "xiaomupos",
+        "users"
+      ],
+      "writes": [
+        "s|tbl|xiaomupos.users",
+        "n|tbl|xiaomupos.users",
+        "e|tbl|xiaomupos.users",
+        "n|rel|xiaomupos.users",
+        "n|type|xiaomupos.users",
+        "n|rel|xiaomupos.users_pkey",
+        "n|rel|xiaomupos.users_username_key"
+      ],
+      "reads": [
+        "n|sch|xiaomupos",
+        "n|enum|xiaomupos.account_type"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "xiaomupos",
+        "sessions"
+      ],
+      "writes": [
+        "s|tbl|xiaomupos.sessions",
+        "n|tbl|xiaomupos.sessions",
+        "e|tbl|xiaomupos.sessions",
+        "n|rel|xiaomupos.sessions",
+        "n|type|xiaomupos.sessions",
+        "n|rel|xiaomupos.sessions_pkey",
+        "n|rel|xiaomupos.sessions_token_hash_key"
+      ],
+      "reads": [
+        "n|sch|xiaomupos",
+        "n|enum|xiaomupos.client_type"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "xiaomupos",
+        "store_profile"
+      ],
+      "writes": [
+        "s|tbl|xiaomupos.store_profile",
+        "n|tbl|xiaomupos.store_profile",
+        "e|tbl|xiaomupos.store_profile",
+        "n|rel|xiaomupos.store_profile",
+        "n|type|xiaomupos.store_profile",
+        "n|rel|xiaomupos.store_profile_pkey"
+      ],
+      "reads": [
+        "n|sch|xiaomupos"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "xiaomupos",
+        "permissions"
+      ],
+      "writes": [
+        "s|tbl|xiaomupos.permissions",
+        "n|tbl|xiaomupos.permissions",
+        "e|tbl|xiaomupos.permissions",
+        "n|rel|xiaomupos.permissions",
+        "n|type|xiaomupos.permissions",
+        "n|rel|xiaomupos.permissions_pkey",
+        "n|rel|xiaomupos.permissions_code_key"
+      ],
+      "reads": [
+        "n|sch|xiaomupos",
+        "n|enum|xiaomupos.account_type"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "xiaomupos",
+        "roles"
+      ],
+      "writes": [
+        "s|tbl|xiaomupos.roles",
+        "n|tbl|xiaomupos.roles",
+        "e|tbl|xiaomupos.roles",
+        "n|rel|xiaomupos.roles",
+        "n|type|xiaomupos.roles",
+        "n|rel|xiaomupos.roles_pkey"
+      ],
+      "reads": [
+        "n|sch|xiaomupos",
+        "n|enum|xiaomupos.account_type"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "xiaomupos",
+        "role_permission"
+      ],
+      "writes": [
+        "s|tbl|xiaomupos.role_permission",
+        "n|tbl|xiaomupos.role_permission",
+        "e|tbl|xiaomupos.role_permission",
+        "n|rel|xiaomupos.role_permission",
+        "n|type|xiaomupos.role_permission",
+        "n|rel|xiaomupos.role_permission_pkey"
+      ],
+      "reads": [
+        "n|sch|xiaomupos"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "xiaomupos",
+        "user_role"
+      ],
+      "writes": [
+        "s|tbl|xiaomupos.user_role",
+        "n|tbl|xiaomupos.user_role",
+        "e|tbl|xiaomupos.user_role",
+        "n|rel|xiaomupos.user_role",
+        "n|type|xiaomupos.user_role",
+        "n|rel|xiaomupos.user_role_pkey"
+      ],
+      "reads": [
+        "n|sch|xiaomupos"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "xiaomupos",
+        "product_category"
+      ],
+      "writes": [
+        "s|tbl|xiaomupos.product_category",
+        "n|tbl|xiaomupos.product_category",
+        "e|tbl|xiaomupos.product_category",
+        "n|rel|xiaomupos.product_category",
+        "n|type|xiaomupos.product_category",
+        "n|rel|xiaomupos.product_category_pkey",
+        "n|rel|xiaomupos.product_category_unique_name"
+      ],
+      "reads": [
+        "n|sch|xiaomupos"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "xiaomupos",
+        "product"
+      ],
+      "writes": [
+        "s|tbl|xiaomupos.product",
+        "n|tbl|xiaomupos.product",
+        "e|tbl|xiaomupos.product",
+        "n|rel|xiaomupos.product",
+        "n|type|xiaomupos.product",
+        "n|rel|xiaomupos.product_pkey",
+        "n|rel|xiaomupos.product_code_key",
+        "n|rel|xiaomupos.product_barcode_key"
+      ],
+      "reads": [
+        "n|sch|xiaomupos"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "xiaomupos",
+        "product_inventories"
+      ],
+      "writes": [
+        "s|tbl|xiaomupos.product_inventories",
+        "n|tbl|xiaomupos.product_inventories",
+        "e|tbl|xiaomupos.product_inventories",
+        "n|rel|xiaomupos.product_inventories",
+        "n|type|xiaomupos.product_inventories",
+        "n|rel|xiaomupos.product_inventories_pkey"
+      ],
+      "reads": [
+        "n|sch|xiaomupos"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "xiaomupos",
+        "users",
+        "unique_super_admin_idx"
+      ],
+      "writes": [
+        "s|idx|xiaomupos.unique_super_admin_idx",
+        "n|idx|xiaomupos.unique_super_admin_idx",
+        "e|idx|xiaomupos.unique_super_admin_idx",
+        "n|rel|xiaomupos.unique_super_admin_idx"
+      ],
+      "reads": [
+        "n|tbl|xiaomupos.users",
+        "n|sch|xiaomupos",
+        "n|col|xiaomupos.users.is_super_admin"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "xiaomupos",
+        "sessions",
+        "sessions_user_id_idx"
+      ],
+      "writes": [
+        "s|idx|xiaomupos.sessions_user_id_idx",
+        "n|idx|xiaomupos.sessions_user_id_idx",
+        "e|idx|xiaomupos.sessions_user_id_idx",
+        "n|rel|xiaomupos.sessions_user_id_idx"
+      ],
+      "reads": [
+        "n|tbl|xiaomupos.sessions",
+        "n|sch|xiaomupos",
+        "n|col|xiaomupos.sessions.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "xiaomupos",
+        "roles",
+        "unique_role_account_type_name_idx"
+      ],
+      "writes": [
+        "s|idx|xiaomupos.unique_role_account_type_name_idx",
+        "n|idx|xiaomupos.unique_role_account_type_name_idx",
+        "e|idx|xiaomupos.unique_role_account_type_name_idx",
+        "n|rel|xiaomupos.unique_role_account_type_name_idx"
+      ],
+      "reads": [
+        "n|tbl|xiaomupos.roles",
+        "n|sch|xiaomupos",
+        "n|col|xiaomupos.roles.account_type",
+        "n|col|xiaomupos.roles.name"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "xiaomupos",
+        "role_permission",
+        "role_permission_permission_id_idx"
+      ],
+      "writes": [
+        "s|idx|xiaomupos.role_permission_permission_id_idx",
+        "n|idx|xiaomupos.role_permission_permission_id_idx",
+        "e|idx|xiaomupos.role_permission_permission_id_idx",
+        "n|rel|xiaomupos.role_permission_permission_id_idx"
+      ],
+      "reads": [
+        "n|tbl|xiaomupos.role_permission",
+        "n|sch|xiaomupos",
+        "n|col|xiaomupos.role_permission.permission_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "xiaomupos",
+        "user_role",
+        "user_role_role_id_idx"
+      ],
+      "writes": [
+        "s|idx|xiaomupos.user_role_role_id_idx",
+        "n|idx|xiaomupos.user_role_role_id_idx",
+        "e|idx|xiaomupos.user_role_role_id_idx",
+        "n|rel|xiaomupos.user_role_role_id_idx"
+      ],
+      "reads": [
+        "n|tbl|xiaomupos.user_role",
+        "n|sch|xiaomupos",
+        "n|col|xiaomupos.user_role.role_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "xiaomupos",
+        "product",
+        "product_category_id_idx"
+      ],
+      "writes": [
+        "s|idx|xiaomupos.product_category_id_idx",
+        "n|idx|xiaomupos.product_category_id_idx",
+        "e|idx|xiaomupos.product_category_id_idx",
+        "n|rel|xiaomupos.product_category_id_idx"
+      ],
+      "reads": [
+        "n|tbl|xiaomupos.product",
+        "n|sch|xiaomupos",
+        "n|col|xiaomupos.product.category_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "xiaomupos",
+        "sessions"
+      ],
+      "writes": [
+        "s|fk|xiaomupos.sessions.sessions_user_id_users_id_fkey",
+        "n|fk|xiaomupos.sessions.sessions_user_id_users_id_fkey",
+        "e|fk|xiaomupos.sessions.sessions_user_id_users_id_fkey",
+        "n|con|xiaomupos.sessions.sessions_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|xiaomupos.sessions",
+        "n|sch|xiaomupos",
+        "n|tbl|xiaomupos.users",
+        "n|sch|xiaomupos",
+        "n|col|xiaomupos.sessions.user_id",
+        "n|col|xiaomupos.users.id",
+        "e|uniqueness|xiaomupos.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "xiaomupos",
+        "role_permission"
+      ],
+      "writes": [
+        "s|fk|xiaomupos.role_permission.role_permission_role_id_roles_id_fkey",
+        "n|fk|xiaomupos.role_permission.role_permission_role_id_roles_id_fkey",
+        "e|fk|xiaomupos.role_permission.role_permission_role_id_roles_id_fkey",
+        "n|con|xiaomupos.role_permission.role_permission_role_id_roles_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|xiaomupos.role_permission",
+        "n|sch|xiaomupos",
+        "n|tbl|xiaomupos.roles",
+        "n|sch|xiaomupos",
+        "n|col|xiaomupos.role_permission.role_id",
+        "n|col|xiaomupos.roles.id",
+        "e|uniqueness|xiaomupos.roles.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "xiaomupos",
+        "role_permission"
+      ],
+      "writes": [
+        "s|fk|xiaomupos.role_permission.role_permission_permission_id_permissions_id_fkey",
+        "n|fk|xiaomupos.role_permission.role_permission_permission_id_permissions_id_fkey",
+        "e|fk|xiaomupos.role_permission.role_permission_permission_id_permissions_id_fkey",
+        "n|con|xiaomupos.role_permission.role_permission_permission_id_permissions_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|xiaomupos.role_permission",
+        "n|sch|xiaomupos",
+        "n|tbl|xiaomupos.permissions",
+        "n|sch|xiaomupos",
+        "n|col|xiaomupos.role_permission.permission_id",
+        "n|col|xiaomupos.permissions.id",
+        "e|uniqueness|xiaomupos.permissions.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "xiaomupos",
+        "user_role"
+      ],
+      "writes": [
+        "s|fk|xiaomupos.user_role.user_role_user_id_users_id_fkey",
+        "n|fk|xiaomupos.user_role.user_role_user_id_users_id_fkey",
+        "e|fk|xiaomupos.user_role.user_role_user_id_users_id_fkey",
+        "n|con|xiaomupos.user_role.user_role_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|xiaomupos.user_role",
+        "n|sch|xiaomupos",
+        "n|tbl|xiaomupos.users",
+        "n|sch|xiaomupos",
+        "n|col|xiaomupos.user_role.user_id",
+        "n|col|xiaomupos.users.id",
+        "e|uniqueness|xiaomupos.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "xiaomupos",
+        "user_role"
+      ],
+      "writes": [
+        "s|fk|xiaomupos.user_role.user_role_role_id_roles_id_fkey",
+        "n|fk|xiaomupos.user_role.user_role_role_id_roles_id_fkey",
+        "e|fk|xiaomupos.user_role.user_role_role_id_roles_id_fkey",
+        "n|con|xiaomupos.user_role.user_role_role_id_roles_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|xiaomupos.user_role",
+        "n|sch|xiaomupos",
+        "n|tbl|xiaomupos.roles",
+        "n|sch|xiaomupos",
+        "n|col|xiaomupos.user_role.role_id",
+        "n|col|xiaomupos.roles.id",
+        "e|uniqueness|xiaomupos.roles.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "xiaomupos",
+        "product_category"
+      ],
+      "writes": [
+        "s|fk|xiaomupos.product_category.product_category_parent_id_product_category_id_fkey",
+        "n|fk|xiaomupos.product_category.product_category_parent_id_product_category_id_fkey",
+        "e|fk|xiaomupos.product_category.product_category_parent_id_product_category_id_fkey",
+        "n|con|xiaomupos.product_category.product_category_parent_id_product_category_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|xiaomupos.product_category",
+        "n|sch|xiaomupos",
+        "n|tbl|xiaomupos.product_category",
+        "n|sch|xiaomupos",
+        "n|col|xiaomupos.product_category.parent_id",
+        "n|col|xiaomupos.product_category.id",
+        "e|uniqueness|xiaomupos.product_category.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "xiaomupos",
+        "product"
+      ],
+      "writes": [
+        "s|fk|xiaomupos.product.product_category_id_product_category_id_fkey",
+        "n|fk|xiaomupos.product.product_category_id_product_category_id_fkey",
+        "e|fk|xiaomupos.product.product_category_id_product_category_id_fkey",
+        "n|con|xiaomupos.product.product_category_id_product_category_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|xiaomupos.product",
+        "n|sch|xiaomupos",
+        "n|tbl|xiaomupos.product_category",
+        "n|sch|xiaomupos",
+        "n|col|xiaomupos.product.category_id",
+        "n|col|xiaomupos.product_category.id",
+        "e|uniqueness|xiaomupos.product_category.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "xiaomupos",
+        "product_inventories"
+      ],
+      "writes": [
+        "s|fk|xiaomupos.product_inventories.product_inventories_product_id_product_id_fkey",
+        "n|fk|xiaomupos.product_inventories.product_inventories_product_id_product_id_fkey",
+        "e|fk|xiaomupos.product_inventories.product_inventories_product_id_product_id_fkey",
+        "n|con|xiaomupos.product_inventories.product_inventories_product_id_product_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|xiaomupos.product_inventories",
+        "n|sch|xiaomupos",
+        "n|tbl|xiaomupos.product",
+        "n|sch|xiaomupos",
+        "n|col|xiaomupos.product_inventories.product_id",
+        "n|col|xiaomupos.product.id",
+        "e|uniqueness|xiaomupos.product.id"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "name": "xiaomupos",
+      "entityType": "schemas"
+    },
+    {
+      "schema": "xiaomupos",
+      "name": "users",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "xiaomupos",
+      "name": "sessions",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "xiaomupos",
+      "name": "store_profile",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "xiaomupos",
+      "name": "permissions",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "xiaomupos",
+      "name": "roles",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "xiaomupos",
+      "name": "role_permission",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "xiaomupos",
+      "name": "user_role",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "xiaomupos",
+      "name": "product_category",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "xiaomupos",
+      "name": "product",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "xiaomupos",
+      "name": "product_inventories",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "xiaomupos",
+      "name": "account_type",
+      "values": [
+        "admin",
+        "cashier"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "xiaomupos",
+      "name": "client_type",
+      "values": [
+        "admin",
+        "pos"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "users",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "users_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "users",
+      "name": "username",
+      "type": "varchar(50)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "users",
+      "name": "password_hash",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "users",
+      "name": "name",
+      "type": "varchar(50)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "users",
+      "name": "account_type",
+      "type": "account_type",
+      "typeSchema": "xiaomupos",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "users",
+      "name": "is_super_admin",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "users",
+      "name": "enabled",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "users",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "sessions",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "sessions_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "sessions",
+      "name": "user_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "sessions",
+      "name": "token_hash",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "sessions",
+      "name": "client_type",
+      "type": "client_type",
+      "typeSchema": "xiaomupos",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "sessions",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "sessions",
+      "name": "expires_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "store_profile",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "1",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "store_profile",
+      "name": "name",
+      "type": "varchar(100)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "store_profile",
+      "name": "address",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "store_profile",
+      "name": "phone",
+      "type": "varchar(32)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "store_profile",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "permissions",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "permissions_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "permissions",
+      "name": "name",
+      "type": "varchar(50)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "permissions",
+      "name": "code",
+      "type": "varchar(50)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "permissions",
+      "name": "account_type",
+      "type": "account_type",
+      "typeSchema": "xiaomupos",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "permissions",
+      "name": "module",
+      "type": "varchar(50)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "permissions",
+      "name": "description",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "roles",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "roles_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "roles",
+      "name": "name",
+      "type": "varchar(50)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "roles",
+      "name": "account_type",
+      "type": "account_type",
+      "typeSchema": "xiaomupos",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "roles",
+      "name": "description",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "roles",
+      "name": "enabled",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "roles",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "role_permission",
+      "name": "role_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "role_permission",
+      "name": "permission_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "user_role",
+      "name": "user_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "user_role",
+      "name": "role_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product_category",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "product_category_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product_category",
+      "name": "name",
+      "type": "varchar(50)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product_category",
+      "name": "parent_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product_category",
+      "name": "enabled",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product_category",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "product_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product",
+      "name": "code",
+      "type": "varchar(32)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product",
+      "name": "barcode",
+      "type": "varchar(64)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product",
+      "name": "name",
+      "type": "varchar(100)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product",
+      "name": "category_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product",
+      "name": "specification",
+      "type": "varchar(100)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product",
+      "name": "unit",
+      "type": "varchar(20)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product",
+      "name": "sale_price",
+      "type": "numeric(12,2)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product",
+      "name": "last_purchase_price",
+      "type": "numeric(12,2)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product",
+      "name": "track_inventory",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product",
+      "name": "min_stock",
+      "type": "numeric(14,3)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product",
+      "name": "enabled",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "true",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product",
+      "name": "remark",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product_inventories",
+      "name": "product_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product_inventories",
+      "name": "quantity",
+      "type": "numeric(14,3)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'0.000'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product_inventories",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "users",
+      "name": "unique_super_admin_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "is_super_admin",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": "\"is_super_admin\" = true",
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "sessions",
+      "name": "sessions_user_id_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "roles",
+      "name": "unique_role_account_type_name_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "account_type",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "name",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "role_permission",
+      "name": "role_permission_permission_id_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "permission_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "user_role",
+      "name": "user_role_role_id_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "role_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product",
+      "name": "product_category_id_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "category_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "sessions",
+      "name": "sessions_user_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "xiaomupos",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "role_permission",
+      "name": "role_permission_role_id_roles_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "role_id"
+      ],
+      "schemaTo": "xiaomupos",
+      "tableTo": "roles",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "role_permission",
+      "name": "role_permission_permission_id_permissions_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "permission_id"
+      ],
+      "schemaTo": "xiaomupos",
+      "tableTo": "permissions",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "user_role",
+      "name": "user_role_user_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "xiaomupos",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "user_role",
+      "name": "user_role_role_id_roles_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "role_id"
+      ],
+      "schemaTo": "xiaomupos",
+      "tableTo": "roles",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product_category",
+      "name": "product_category_parent_id_product_category_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "parent_id"
+      ],
+      "schemaTo": "xiaomupos",
+      "tableTo": "product_category",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product",
+      "name": "product_category_id_product_category_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "category_id"
+      ],
+      "schemaTo": "xiaomupos",
+      "tableTo": "product_category",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product_inventories",
+      "name": "product_inventories_product_id_product_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "product_id"
+      ],
+      "schemaTo": "xiaomupos",
+      "tableTo": "product",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "role_permission",
+      "name": "role_permission_pkey",
+      "columns": [
+        "role_id",
+        "permission_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "user_role",
+      "name": "user_role_pkey",
+      "columns": [
+        "user_id",
+        "role_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "users",
+      "name": "users_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "sessions",
+      "name": "sessions_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "store_profile",
+      "name": "store_profile_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "permissions",
+      "name": "permissions_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "roles",
+      "name": "roles_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product_category",
+      "name": "product_category_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product",
+      "name": "product_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product_inventories",
+      "name": "product_inventories_pkey",
+      "columns": [
+        "product_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product_category",
+      "name": "product_category_unique_name",
+      "nameExplicit": true,
+      "columns": [
+        "parent_id",
+        "name"
+      ],
+      "nullsNotDistinct": true,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "users",
+      "name": "users_username_key",
+      "nameExplicit": true,
+      "columns": [
+        "username"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "sessions",
+      "name": "sessions_token_hash_key",
+      "nameExplicit": false,
+      "columns": [
+        "token_hash"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "permissions",
+      "name": "permissions_code_key",
+      "nameExplicit": false,
+      "columns": [
+        "code"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product",
+      "name": "product_code_key",
+      "nameExplicit": false,
+      "columns": [
+        "code"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product",
+      "name": "product_barcode_key",
+      "nameExplicit": false,
+      "columns": [
+        "barcode"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "users",
+      "name": "super_admin_must_be_admin_check",
+      "value": "NOT \"is_super_admin\" OR \"account_type\" = 'admin'",
+      "entityType": "checks"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "users",
+      "name": "super_admin_must_be_enabled_check",
+      "value": "NOT \"is_super_admin\" OR \"enabled\" = true",
+      "entityType": "checks"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "store_profile",
+      "name": "store_profile_singleton",
+      "value": "\"id\" = 1",
+      "entityType": "checks"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "store_profile",
+      "name": "store_profile_name_not_blank",
+      "value": "btrim(\"name\") <> ''",
+      "entityType": "checks"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product_category",
+      "name": "product_category_parent_not_self",
+      "value": "\"parent_id\" <> \"id\"",
+      "entityType": "checks"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product",
+      "name": "product_sale_price_non_negative",
+      "value": "\"sale_price\" >= 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product",
+      "name": "product_last_purchase_price_non_negative",
+      "value": "\"last_purchase_price\" >= 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "xiaomupos",
+      "table": "product",
+      "name": "product_min_stock_non_negative",
+      "value": "\"min_stock\" >= 0",
+      "entityType": "checks"
+    }
+  ]
+}

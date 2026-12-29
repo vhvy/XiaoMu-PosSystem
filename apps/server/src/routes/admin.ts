@@ -4,6 +4,7 @@ import { roleRoutes } from "#src/modules/role/role.route.ts";
 import { permissionRoutes } from "#src/modules/permission/permission.route.ts";
 import { adminStoreRoutes } from "#store/admin.route.ts";
 import { Hono } from "hono";
+import { productCategoryRoutes } from "#src/modules/product/product-category.route.ts";
 
 
 export const adminRoutes = new Hono()
@@ -12,4 +13,5 @@ export const adminRoutes = new Hono()
   .route("/store", adminStoreRoutes)
   .route("/users", userRoutes)
   .route("/roles", roleRoutes)
-  .route("/permissions", permissionRoutes);
+  .route("/permissions", permissionRoutes)
+  .route("/product-categories", productCategoryRoutes);

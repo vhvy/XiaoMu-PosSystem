@@ -30,5 +30,37 @@ export const relations = defineRelations(schema, r => ({
 
   permissions: {
     roles: r.many.roles()
+  },
+
+  products: {
+    category: r.one.productCategory({
+      from: r.products.categoryId,
+      to: r.productCategory.id
+    }),
+
+    inventory: r.one.productInventories({
+      from: r.products.id,
+      to: r.productInventories.productId
+    })
+  },
+
+  productCategory: {
+    products: r.many.products(),
+
+    parent: r.one.productCategory({
+      from: r.productCategory.parentId,
+      to: r.productCategory.id,
+      alias: "categoryHierarchy"
+    }),
+
+    children: r.many.productCategory({
+      alias: "categoryHierarchy"
+    })
+  },
+
+  productInventories: {
+    product: r.one.products({
+      optional: false
+    })
   }
 }));

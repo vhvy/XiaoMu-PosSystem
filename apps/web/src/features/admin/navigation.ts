@@ -31,7 +31,7 @@ const modules = [
     id: "products", label: "商品", title: "商品管理", icon: Package,
     pages: [
       { id: "products", title: "商品列表", icon: Package, permission: null },
-      { id: "categories", title: "商品分类", icon: FolderTree, permission: null }
+      { id: "categories", title: "商品分类", icon: FolderTree, permission: PERMISSIONS.PRODUCT_CATEGORY_READ.code }
     ]
   },
   {

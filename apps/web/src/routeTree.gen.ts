@@ -20,6 +20,7 @@ import { Route as PosAuthRouteImport } from "./routes/pos/_auth"
 import { Route as PosLoginRouteImport } from "./routes/pos/login"
 import { Route as AdminAuthIndexRouteImport } from "./routes/admin/_auth/index"
 import { Route as AdminAuthPageRouteImport } from "./routes/admin/_auth/$page"
+import { Route as AdminAuthCategoriesRouteImport } from "./routes/admin/_auth/categories"
 import { Route as AdminAuthPermissionsRouteImport } from "./routes/admin/_auth/permissions"
 import { Route as AdminAuthRolesRouteImport } from "./routes/admin/_auth/roles"
 import { Route as AdminAuthStoreRouteImport } from "./routes/admin/_auth/store"
@@ -78,6 +79,11 @@ const AdminAuthPageRoute = AdminAuthPageRouteImport.update({
   path: "/$page",
   getParentRoute: () => AdminAuthRoute,
 } as any)
+const AdminAuthCategoriesRoute = AdminAuthCategoriesRouteImport.update({
+  id: "/categories",
+  path: "/categories",
+  getParentRoute: () => AdminAuthRoute,
+} as any)
 const AdminAuthPermissionsRoute = AdminAuthPermissionsRouteImport.update({
   id: "/permissions",
   path: "/permissions",
@@ -112,6 +118,7 @@ export interface FileRoutesByFullPath {
   "/admin/login": typeof AdminLoginRoute
   "/pos/login": typeof PosLoginRoute
   "/admin/$page": typeof AdminAuthPageRoute
+  "/admin/categories": typeof AdminAuthCategoriesRoute
   "/admin/permissions": typeof AdminAuthPermissionsRoute
   "/admin/roles": typeof AdminAuthRolesRoute
   "/admin/store": typeof AdminAuthStoreRoute
@@ -127,6 +134,7 @@ export interface FileRoutesByTo {
   "/pos/login": typeof PosLoginRoute
   "/": typeof StartupIndexRoute
   "/admin/$page": typeof AdminAuthPageRoute
+  "/admin/categories": typeof AdminAuthCategoriesRoute
   "/admin/permissions": typeof AdminAuthPermissionsRoute
   "/admin/roles": typeof AdminAuthRolesRoute
   "/admin/store": typeof AdminAuthStoreRoute
@@ -144,6 +152,7 @@ export interface FileRoutesById {
   "/pos/login": typeof PosLoginRoute
   "/_startup/": typeof StartupIndexRoute
   "/admin/_auth/$page": typeof AdminAuthPageRoute
+  "/admin/_auth/categories": typeof AdminAuthCategoriesRoute
   "/admin/_auth/permissions": typeof AdminAuthPermissionsRoute
   "/admin/_auth/roles": typeof AdminAuthRolesRoute
   "/admin/_auth/store": typeof AdminAuthStoreRoute
@@ -161,6 +170,7 @@ export interface FileRouteTypes {
     | "/admin/login"
     | "/pos/login"
     | "/admin/$page"
+    | "/admin/categories"
     | "/admin/permissions"
     | "/admin/roles"
     | "/admin/store"
@@ -176,6 +186,7 @@ export interface FileRouteTypes {
     | "/pos/login"
     | "/"
     | "/admin/$page"
+    | "/admin/categories"
     | "/admin/permissions"
     | "/admin/roles"
     | "/admin/store"
@@ -192,6 +203,7 @@ export interface FileRouteTypes {
     | "/pos/login"
     | "/_startup/"
     | "/admin/_auth/$page"
+    | "/admin/_auth/categories"
     | "/admin/_auth/permissions"
     | "/admin/_auth/roles"
     | "/admin/_auth/store"
@@ -285,6 +297,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof AdminAuthPageRouteImport
       parentRoute: typeof AdminAuthRoute
     }
+    "/admin/_auth/categories": {
+      id: "/admin/_auth/categories"
+      path: "/categories"
+      fullPath: "/admin/categories"
+      preLoaderRoute: typeof AdminAuthCategoriesRouteImport
+      parentRoute: typeof AdminAuthRoute
+    }
     "/admin/_auth/permissions": {
       id: "/admin/_auth/permissions"
       path: "/permissions"
@@ -325,6 +344,7 @@ declare module "@tanstack/react-router" {
 
 interface AdminAuthRouteChildren {
   AdminAuthPageRoute: typeof AdminAuthPageRoute
+  AdminAuthCategoriesRoute: typeof AdminAuthCategoriesRoute
   AdminAuthPermissionsRoute: typeof AdminAuthPermissionsRoute
   AdminAuthRolesRoute: typeof AdminAuthRolesRoute
   AdminAuthStoreRoute: typeof AdminAuthStoreRoute
@@ -334,6 +354,7 @@ interface AdminAuthRouteChildren {
 
 const AdminAuthRouteChildren: AdminAuthRouteChildren = {
   AdminAuthPageRoute: AdminAuthPageRoute,
+  AdminAuthCategoriesRoute: AdminAuthCategoriesRoute,
   AdminAuthPermissionsRoute: AdminAuthPermissionsRoute,
   AdminAuthRolesRoute: AdminAuthRolesRoute,
   AdminAuthStoreRoute: AdminAuthStoreRoute,

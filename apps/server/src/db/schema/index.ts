@@ -7,3 +7,6 @@ export * from "./permission.ts";
 export * from "./role.ts";
 export * from "./role-permission.ts";
 export * from "./user-role.ts";
+export * from "./product-category.ts";
+export * from "./product.ts";
+export * from "./product-inventories.ts";
