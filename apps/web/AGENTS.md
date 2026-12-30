@@ -39,4 +39,5 @@
 - 启动开发服务器用 `pnpm --filter @repo/web dev`。改动页面或路由时，在浏览器中验证相关入口、跳转和直接刷新。
 - 修改布局时检查 800 × 600 下的主要控件是否可用，再用更小的视口验证能滚动到页面边缘。
 - 检查源码和配置用 `pnpm exec eslint apps/web/src apps/web/vite.config.ts --ignore-pattern "**/routeTree.gen.ts"`。
+- 前端通过 `@repo/server/rpc` 引用生成的声明。首次构建、声明缺失或 RPC 契约变更后，先运行 `pnpm --filter @repo/server build` 或确认 `dev:types` 已成功刷新声明。
 - 运行 `pnpm --filter @repo/web build` 检查类型并构建生产版本。需要检查构建结果时运行 `pnpm --filter @repo/web preview`。
