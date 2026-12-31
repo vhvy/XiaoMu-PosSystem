@@ -9,20 +9,20 @@ import type { PostgresTransaction } from "drizzle-orm/postgres";
 
 type Transaction = PostgresTransaction<typeof relations>;
 
-export function getProductCategoryList() {
-  return db.query.productCategory.findMany({
+export function getProductCategoryList(client: Transaction | typeof db = db) {
+  return client.query.productCategory.findMany({
     orderBy: {
       id: "desc"
     }
   });
 }
 
-function requireCategory<T>(category: T | undefined, errorMessage: string): T {
+export function requireCategory<T>(category: T | undefined, errorMessage: string): T {
   if (category === undefined) throw new NotFoundError(errorMessage);
   return category;
 }
 
-async function getCategoryForUpdate(tx: Transaction, id: number, errorMessage: string) {
+export async function getCategoryForUpdate(tx: Transaction, id: number, errorMessage: string) {
   return requireCategory(
     (await tx.select().from(productCategory).where(eq(productCategory.id, id)).for("update"))[0],
     errorMessage

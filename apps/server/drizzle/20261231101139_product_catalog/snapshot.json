@@ -1,0 +1,249 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "70509776-4067-4180-b201-ee07f3fd9503",
+  "prevIds": [
+    "6077b23c-a71a-4797-a85c-c29c2441a888"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_sequence",
+      "statementTarget": [
+        "sequence",
+        "xiaomupos",
+        "product_plu_seq"
+      ],
+      "writes": [
+        "s|seq|xiaomupos.product_plu_seq",
+        "n|seq|xiaomupos.product_plu_seq",
+        "e|seq|xiaomupos.product_plu_seq",
+        "n|rel|xiaomupos.product_plu_seq"
+      ],
+      "reads": [
+        "n|sch|xiaomupos"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "xiaomupos",
+        "product",
+        "is_weighted"
+      ],
+      "writes": [
+        "s|col|xiaomupos.product.is_weighted",
+        "n|col|xiaomupos.product.is_weighted",
+        "e|col|xiaomupos.product.is_weighted"
+      ],
+      "reads": [
+        "n|tbl|xiaomupos.product",
+        "n|sch|xiaomupos"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "xiaomupos",
+        "product",
+        "plu"
+      ],
+      "writes": [
+        "s|col|xiaomupos.product.plu",
+        "n|col|xiaomupos.product.plu",
+        "e|col|xiaomupos.product.plu"
+      ],
+      "reads": [
+        "n|tbl|xiaomupos.product",
+        "n|sch|xiaomupos"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "xiaomupos",
+        "product",
+        "code"
+      ],
+      "writes": [
+        "s|colprop|xiaomupos.product.code.type",
+        "s|colprop|xiaomupos.product.code.default",
+        "s|colprop|xiaomupos.product.code.identity",
+        "s|colprop|xiaomupos.product.code.notNull"
+      ],
+      "reads": [
+        "n|tbl|xiaomupos.product",
+        "n|sch|xiaomupos",
+        "n|col|xiaomupos.product.code"
+      ]
+    },
+    {
+      "statementType": "add_unique",
+      "statementTarget": [
+        "table",
+        "xiaomupos",
+        "product"
+      ],
+      "writes": [
+        "s|uq|xiaomupos.product.product_plu_key",
+        "n|uq|xiaomupos.product.product_plu_key",
+        "e|uq|xiaomupos.product.product_plu_key",
+        "n|con|xiaomupos.product.product_plu_key",
+        "n|rel|xiaomupos.product_plu_key"
+      ],
+      "reads": [
+        "n|tbl|xiaomupos.product",
+        "n|sch|xiaomupos",
+        "n|col|xiaomupos.product.plu"
+      ]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": [
+        "table",
+        "xiaomupos",
+        "product"
+      ],
+      "writes": [
+        "s|ck|xiaomupos.product.product_plu_range",
+        "n|ck|xiaomupos.product.product_plu_range",
+        "e|ck|xiaomupos.product.product_plu_range",
+        "n|con|xiaomupos.product.product_plu_range"
+      ],
+      "reads": [
+        "n|tbl|xiaomupos.product",
+        "n|sch|xiaomupos",
+        "n|col|xiaomupos.product.plu"
+      ]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": [
+        "table",
+        "xiaomupos",
+        "product"
+      ],
+      "writes": [
+        "s|ck|xiaomupos.product.product_weighted_requires_plu",
+        "n|ck|xiaomupos.product.product_weighted_requires_plu",
+        "e|ck|xiaomupos.product.product_weighted_requires_plu",
+        "n|con|xiaomupos.product.product_weighted_requires_plu"
+      ],
+      "reads": [
+        "n|tbl|xiaomupos.product",
+        "n|sch|xiaomupos",
+        "n|col|xiaomupos.product.is_weighted",
+        "n|col|xiaomupos.product.plu"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "xiaomupos",
+        "table": "product",
+        "name": "is_weighted",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "xiaomupos",
+        "table": "product",
+        "name": "plu",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "xiaomupos",
+        "table": "product",
+        "name": "product_plu_key",
+        "nameExplicit": false,
+        "columns": [
+          "plu"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "xiaomupos",
+        "table": "product",
+        "name": "product_plu_range",
+        "value": "\"plu\" BETWEEN 10000 AND 99999",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "xiaomupos",
+        "table": "product",
+        "name": "product_weighted_requires_plu",
+        "value": "NOT \"is_weighted\" OR \"plu\" IS NOT NULL",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "xiaomupos",
+        "name": "product_plu_seq",
+        "incrementBy": "1",
+        "minValue": "10000",
+        "maxValue": "99999",
+        "startWith": "10000",
+        "cacheSize": 1,
+        "cycle": false,
+        "entityType": "sequences"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"xiaomupos\",\"product\",\"code\"]",
+      "set": {
+        "type": "integer",
+        "identity": {
+          "type": "always",
+          "name": "product_code_seq",
+          "increment": "1",
+          "startWith": "1000",
+          "minValue": "1000",
+          "maxValue": "2147483647",
+          "cache": 1,
+          "cycle": false
+        }
+      }
+    },
+    {
+      "op": "alter",
+      "key": "uniques\u0000[\"xiaomupos\",\"product\",\"product_barcode_key\"]",
+      "set": {
+        "nameExplicit": true
+      }
+    }
+  ]
+}

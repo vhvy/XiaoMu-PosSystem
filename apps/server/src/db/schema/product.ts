@@ -1,20 +1,36 @@
 import { boolean, check, index, integer, numeric, text, timestamp, varchar } from "drizzle-orm/pg-core";
-import { xiaomu } from "./namespace";
-import { productCategory } from "./product-category";
+import { xiaomu } from "./namespace.ts";
+import { productCategory } from "./product-category.ts";
 import { sql } from "drizzle-orm";
+
+const pluMinVal = 10000;
+const pluMaxVal = 99999;
+
+export const productPluSeq = xiaomu.sequence("product_plu_seq", {
+  startWith: pluMinVal,
+  increment: 1,
+  minValue: pluMinVal,
+  maxValue: pluMaxVal,
+  cycle: false
+});
+
+export const productBarcodeUniqueIndex = "product_barcode_key";
 
 export const products = xiaomu.table("product", {
   id: integer()
     .primaryKey()
     .generatedAlwaysAsIdentity(),
 
-  code: varchar({ length: 32 })
-    .notNull()
+  code: integer()
+    .generatedAlwaysAsIdentity({
+      startWith: 1000,
+      increment: 1,
+      minValue: 1000
+    })
     .unique(),
 
   barcode: varchar({ length: 64 })
-    .unique(),
-
+    .unique(productBarcodeUniqueIndex),
 
   name: varchar({ length: 100 })
     .notNull(),
@@ -39,6 +55,13 @@ export const products = xiaomu.table("product", {
     .default(true),
 
   minStock: numeric({ precision: 14, scale: 3 }),
+
+  isWeighted: boolean()
+    .notNull()
+    .default(false),
+
+  plu: integer()
+    .unique(),
 
   enabled: boolean()
     .notNull()
@@ -69,4 +92,12 @@ export const products = xiaomu.table("product", {
     "product_min_stock_non_negative",
     sql`${table.minStock} >= 0`
   ),
+  check(
+    "product_plu_range",
+    sql`${table.plu} BETWEEN ${pluMinVal} AND ${pluMaxVal}`
+  ),
+  check(
+    "product_weighted_requires_plu",
+    sql`NOT ${table.isWeighted} OR ${table.plu} IS NOT NULL`
+  )
 ]);

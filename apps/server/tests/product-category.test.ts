@@ -54,7 +54,7 @@ test("重复停用不反转状态，启停只影响目标分类", async () => {
   if (!parent) throw new Error("测试分类创建失败");
   await db.insert(schema.productCategory).values({ name: "茶", parentId: parent.id });
   await db.insert(schema.products).values({
-    name: "矿泉水", categoryId: parent.id, code: "001", salePrice: "2.00", unit: "瓶"
+    name: "矿泉水", categoryId: parent.id, salePrice: "2.00", unit: "瓶"
   });
 
   for (const enabled of [false, false, true]) {
