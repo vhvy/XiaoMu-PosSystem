@@ -34,9 +34,9 @@ export function UserForm({ user, defaultAccountType = "cashier", canManageAdmins
   });
   const [touched, setTouched] = useState<Partial<Record<keyof typeof values, boolean>>>({});
   const fields = [
-    { key: "username", label: "用户账号（必填）" },
-    { key: "name", label: "姓名（必填）" },
-    { key: "password", label: user ? "新密码（选填）" : "登录密码（必填）" }
+    { key: "username", label: "用户账号", required: true },
+    { key: "name", label: "姓名", required: true },
+    { key: "password", label: user ? "新密码（选填）" : "登录密码", required: !user }
   ] as const;
   const { username, name, password } = values;
   const dirty = username.trim() !== (user?.username ?? "") || name.trim() !== (user?.name ?? "")
@@ -71,13 +71,13 @@ export function UserForm({ user, defaultAccountType = "cashier", canManageAdmins
       }}
     >
       <div className="grid gap-4">
-        {fields.map(({ key, label }) => {
+        {fields.map(({ key, label, required }) => {
           const error = touched[key] && issues?.find(issue => issue.path[0] === key)?.message;
           const isPassword = key === "password";
           const id = `user-${key}`;
           return (
             <div key={key} className="grid gap-1.5">
-              <Label htmlFor={id}>{label}</Label>
+              <Label htmlFor={id} required={required}>{label}</Label>
               <Input
                 ref={key === "username" ? firstInput : undefined}
                 id={id}
@@ -85,7 +85,7 @@ export function UserForm({ user, defaultAccountType = "cashier", canManageAdmins
                 autoComplete={isPassword ? "new-password" : "off"}
                 maxLength={isPassword ? undefined : 50}
                 value={values[key]}
-                aria-required={!user || !isPassword}
+                aria-required={required}
                 aria-invalid={!!error}
                 aria-describedby={error ? `${id}-error` : undefined}
                 onBlur={() => setTouched(prev => ({ ...prev, [key]: true }))}

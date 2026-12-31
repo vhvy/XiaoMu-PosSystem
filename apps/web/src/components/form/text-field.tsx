@@ -5,6 +5,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "#comp/ui/input-gro
 
 interface TextFieldProps {
   label: string;
+  required?: boolean;
   placeholder?: string;
   type?: "text" | "password";
   icon?: ReactNode;
@@ -14,6 +15,7 @@ interface TextFieldProps {
 
 export function TextField({
   label,
+  required,
   placeholder,
   type,
   icon,
@@ -28,7 +30,7 @@ export function TextField({
 
   return (
     <div className="grid gap-2">
-      <Label htmlFor={field.name}>{label}</Label>
+      <Label htmlFor={field.name} required={required}>{label}</Label>
       <InputGroup>
         {icon && <InputGroupAddon>{icon}</InputGroupAddon>}
         <InputGroupInput
@@ -39,6 +41,7 @@ export function TextField({
           value={field.state.value}
           onChange={e => field.handleChange(e.target.value)}
           onBlur={field.handleBlur}
+          aria-required={required}
           aria-invalid={isInvalid}
           aria-describedby={isInvalid ? errorId : undefined}
           placeholder={placeholder}

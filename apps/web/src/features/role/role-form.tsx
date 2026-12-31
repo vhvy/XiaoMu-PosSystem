@@ -54,7 +54,7 @@ export function RoleForm({ role, defaultAccountType = "cashier", onClose }: Role
     >
       <div className="grid gap-4">
         <div className="grid gap-1.5">
-          <Label htmlFor="role-name">角色名称（必填）</Label>
+          <Label htmlFor="role-name" required>角色名称</Label>
           <Input
             ref={input}
             id="role-name"

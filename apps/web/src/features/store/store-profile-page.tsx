@@ -81,7 +81,7 @@ export function StoreProfilePage() {
         {saving => (
           <fieldset disabled={saving} className="grid gap-4 p-5">
             <form.AppField name="name">
-              {field => <field.TextField label="门店名称" placeholder="请输入门店名称" icon={<Store />} />}
+              {field => <field.TextField label="门店名称" required placeholder="请输入门店名称" icon={<Store />} />}
             </form.AppField>
             <form.AppField name="phone">
               {field => <field.TextField label="联系电话" placeholder="选填" icon={<Phone />} autoComplete="tel" />}
