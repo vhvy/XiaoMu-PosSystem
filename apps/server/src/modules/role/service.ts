@@ -2,7 +2,7 @@ import { and, asc, desc, eq, ilike, inArray, or } from "drizzle-orm";
 import { permissionCodesFor } from "@repo/shared/constants";
 import type { CreateRoleInput, PaginationResult, RoleListParams, UpdateRoleInput } from "@repo/shared/schema";
 import { db } from "#src/db/index.ts";
-import { escapedLikeKeyword, isUniqueViolation } from "#src/db/helper.ts";
+import { eqIf, escapedLikeKeyword, isUniqueViolation, when } from "#src/db/helper.ts";
 import { ConflictError, InvalidInputError, NotFoundError } from "#libs/business-error.ts";
 import { roleNameIndex, roles } from "#db/role.ts";
 import { userRole } from "#db/user-role.ts";
@@ -18,14 +18,18 @@ function requireRole<T>(role: T | undefined): T {
 
 export async function getRoleList(params: RoleListParams) {
   const { page, pageSize, accountType, status, sortBy, sortOrder } = params;
-  const keyword = escapedLikeKeyword(params.keyword);
   const where = and(
-    accountType && eq(roles.accountType, accountType),
-    status && eq(roles.enabled, status === "enabled"),
-    keyword ? or(
-      ilike(roles.name, `%${keyword}%`),
-      ilike(roles.description, `%${keyword}%`)
-    ) : undefined
+    eqIf(roles.accountType, accountType),
+    when(status, v => eq(roles.enabled, v === "enabled")),
+    when(
+      params.keyword, value => {
+        value = escapedLikeKeyword(value);
+        return or(
+          ilike(roles.name, `%${value}%`),
+          ilike(roles.description, `%${value}%`)
+        );
+      }
+    )
   );
   const direction = sortOrder === "asc" ? asc : desc;
   const order = sortBy === "id"

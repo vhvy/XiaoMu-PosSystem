@@ -3,7 +3,7 @@ import type { PostgresTransaction } from "drizzle-orm/postgres";
 import type { AccountType, CreateUserInput, PaginationResult, UpdateUserInput, UserListParams } from "@repo/shared/schema";
 import { db } from "#src/db/index.ts";
 import type { relations } from "#src/db/relations.ts";
-import { escapedLikeKeyword, isUniqueViolation } from "#src/db/helper.ts";
+import { escapedLikeKeyword, isUniqueViolation, when } from "#src/db/helper.ts";
 import { usernameConstraint, users } from "#db/user.ts";
 import { roles } from "#db/role.ts";
 import { userRole } from "#db/user-role.ts";
@@ -58,7 +58,7 @@ async function saveUserRoles(tx: Transaction, userId: number, accountType: Accou
 export async function getUserList(params: UserListParams) {
   const { page, pageSize, keyword, sortBy, sortOrder, status } = params;
 
-  const escapedKeyword = escapedLikeKeyword(keyword);
+  const escapedKeyword = when(keyword, escapedLikeKeyword);
 
   const where = and(
     escapedKeyword ? or(
