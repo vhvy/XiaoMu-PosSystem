@@ -17,7 +17,7 @@ function useCategoryKey() {
   return [serverUrl, uid, "product", "category"] as const;
 }
 
-export function useCategory() {
+export function useCategory(enabled = true) {
   const queryKey = useCategoryKey();
   return useQuery({
     queryKey,
@@ -31,7 +31,7 @@ export function useCategory() {
       if (res.status !== 200) throw new Error((await res.json()).message);
       return res.json();
     },
-    enabled: !!queryKey[0] && queryKey[1] !== undefined,
+    enabled: enabled && !!queryKey[0] && queryKey[1] !== undefined,
     retry: false
   });
 }

@@ -1,3 +1,4 @@
+import type { CascaderOption } from "#comp/ui/cascader.tsx";
 import type { Category } from "./use-category.ts";
 
 export type CategoryRow = Category & {
@@ -47,4 +48,69 @@ export function filterCategories(rows: CategoryRow[], keyword: string, status: C
     for (const id of row.ancestors) parents.add(id);
   }
   return { visible: rows.filter(row => matches.has(row.id) || parents.has(row.id)), matches };
+}
+
+// 构造商品表单级联选项：保留可选分类，以及为到达可选后代而必需的已停用上级分类。
+export function buildCategoryCascaderOptions(
+  rows: CategoryRow[],
+  initialCategoryId: number | null
+): CascaderOption<number>[] {
+  const byParent = new Map<number | null, CategoryRow[]>();
+  for (const row of rows) {
+    const group = byParent.get(row.parentId);
+    if (group) group.push(row);
+    else byParent.set(row.parentId, [row]);
+  }
+
+  function build(parentId: number | null): CascaderOption<number>[] {
+    const result: CascaderOption<number>[] = [];
+    for (const row of byParent.get(parentId) ?? []) {
+      const children = build(row.id);
+      const selectable = row.enabled || row.id === initialCategoryId;
+      if (!selectable && !children.length) continue;
+      result.push({
+        value: row.id,
+        label: row.name,
+        pathLabel: row.path + (row.enabled ? "" : "（已停用）"),
+        badge: row.enabled ? undefined : "停用",
+        selectable,
+        disabledReason: selectable ? undefined : "已停用分类不可选，可继续展开选择启用的子分类",
+        children: children.length ? children : undefined
+      });
+    }
+    return result;
+  }
+
+  return build(null);
+}
+
+// 构造分类弹窗的上级分类级联选项：编辑时排除当前分类及其全部下级，避免形成循环。
+export function buildParentCategoryCascaderOptions(
+  rows: CategoryRow[],
+  excludeId?: number
+): CascaderOption<number>[] {
+  const byParent = new Map<number | null, CategoryRow[]>();
+  for (const row of rows) {
+    const group = byParent.get(row.parentId);
+    if (group) group.push(row);
+    else byParent.set(row.parentId, [row]);
+  }
+
+  function build(parentId: number | null): CascaderOption<number>[] {
+    const result: CascaderOption<number>[] = [];
+    for (const row of byParent.get(parentId) ?? []) {
+      if (row.id === excludeId) continue;
+      const children = build(row.id);
+      result.push({
+        value: row.id,
+        label: row.name,
+        pathLabel: row.path,
+        badge: row.enabled ? undefined : "停用",
+        children: children.length ? children : undefined
+      });
+    }
+    return result;
+  }
+
+  return build(null);
 }

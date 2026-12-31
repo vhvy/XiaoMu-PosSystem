@@ -1,11 +1,11 @@
 import { useRef, useState } from "react";
 import { createProductCategorySchema, updateProductCategorySchema } from "@repo/shared/schema";
+import { Cascader } from "#comp/ui/cascader.tsx";
 import { Checkbox } from "#comp/ui/checkbox.tsx";
 import { Input } from "#comp/ui/input.tsx";
 import { Label } from "#comp/ui/label.tsx";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "#comp/ui/select.tsx";
 import { AdminDialog } from "#feat/admin/admin-dialog.tsx";
-import type { CategoryRow } from "./category-tree.ts";
+import { buildParentCategoryCascaderOptions, type CategoryRow } from "./category-tree.ts";
 import { useCategoryChange, type CategoryChange } from "./use-category.ts";
 
 export type CategoryAction =
@@ -23,6 +23,7 @@ export function CategoryDialog({ action, rows, onClose, onSaved }: CategoryDialo
   const current = action.type === "create" ? undefined : action.row;
   const initialParent = action.type === "create" ? action.parentId : action.row.parentId;
   const input = useRef<HTMLInputElement>(null);
+  const nameEdited = useRef(false);
   const [name, setName] = useState(current?.name ?? "");
   const [parentId, setParentId] = useState(initialParent);
   const [enabled, setEnabled] = useState(current?.enabled ?? true);
@@ -65,11 +66,7 @@ export function CategoryDialog({ action, rows, onClose, onSaved }: CategoryDialo
     );
   }
 
-  const parents = [
-    { value: 0, label: "无（顶级分类）" },
-    ...rows.filter(row => !current || (row.id !== current.id && !row.ancestors.includes(current.id)))
-      .map(row => ({ value: row.id, label: row.path }))
-  ];
+  const parentOptions = buildParentCategoryCascaderOptions(rows, current?.id);
   const dirty = name.trim() !== (current?.name ?? "") || parentId !== initialParent || enabled !== (current?.enabled ?? true);
   const schema = current ? updateProductCategorySchema : createProductCategorySchema;
   const parsed = schema.safeParse({ name, parentId, enabled });
@@ -98,7 +95,7 @@ export function CategoryDialog({ action, rows, onClose, onSaved }: CategoryDialo
     >
       <div className="grid gap-4">
         <div className="grid gap-1.5">
-          <Label htmlFor="category-name">分类名称（必填）</Label>
+          <Label htmlFor="category-name" required>分类名称</Label>
           <Input
             id="category-name"
             ref={input}
@@ -109,8 +106,11 @@ export function CategoryDialog({ action, rows, onClose, onSaved }: CategoryDialo
             aria-required
             aria-invalid={!!error}
             aria-describedby={error ? "category-name-error" : undefined}
-            onBlur={() => setTouched(true)}
-            onChange={event => setName(event.target.value)}
+            onBlur={() => { if (nameEdited.current) setTouched(true); }}
+            onChange={event => {
+              nameEdited.current = true;
+              setName(event.target.value);
+            }}
             onKeyDown={event => {
               if (event.key === "Enter" && event.nativeEvent.isComposing) event.preventDefault();
             }}
@@ -119,20 +119,16 @@ export function CategoryDialog({ action, rows, onClose, onSaved }: CategoryDialo
         </div>
         <div className="grid min-w-0 gap-1.5">
           <Label htmlFor="category-parent">上级分类</Label>
-          <Select
-            items={parents}
-            value={parentId ?? 0}
-            onValueChange={value => setParentId(value || null)}
-          >
-            <SelectTrigger id="category-parent" className="w-full"><SelectValue className="block" /></SelectTrigger>
-            <SelectContent className="w-(--anchor-width)">
-              {parents.map(item => (
-                <SelectItem key={item.value} value={item.value}>
-                  <span className="w-[calc(var(--anchor-width)-3rem)] wrap-anywhere whitespace-normal">{item.label}</span>
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <Cascader
+            id="category-parent"
+            options={parentOptions}
+            value={parentId}
+            onValueChange={setParentId}
+            emptyOptionLabel="无（顶级分类）"
+            ariaLabel="上级分类"
+            nestedHint="点击左侧圆圈可选上级分类，点击名称展开下级"
+            disabled={mutation.isPending}
+          />
           {current && current.childCount > 0 && parentId !== initialParent && (
             <p className="text-xs text-muted-foreground">保存后，下级分类将一起移动。</p>
           )}
