@@ -21,12 +21,13 @@ interface AdminListProps<T extends RowData> {
   query: Pick<UseQueryResult<{ list: T[] }>, "data" | "isFetching" | "error" | "refetch">;
   filterCount: number;
   actions?: ReactNode;
+  tableSidebar?: ReactNode;
   onEdit?: (row: T) => void;
   children: ReactNode;
 }
 
 export function AdminList<T extends RowData>({
-  entity, copyLabel, copyValue, table, state, query, filterCount, actions, onEdit, children
+  entity, copyLabel, copyValue, table, state, query, filterCount, actions, tableSidebar, onEdit, children
 }: AdminListProps<T>) {
   const { data, isFetching, error, refetch } = query;
   const current = table.getRowModel().rows.find(row => row.id === state.currentId)?.original;
@@ -54,7 +55,7 @@ export function AdminList<T extends RowData>({
             {isFetching ? "正在更新…" : "刷新"}
           </Button>
           {!current && (
-            <span className="ml-1 border-l pl-2 text-xs text-muted-foreground">
+            <span className="ml-1 border-l pl-2 text-xs text-muted-foreground @max-4xl/list:sr-only">
               {actions ? `请先选择${entity}` : `选择一行可复制${copyLabel}`}
             </span>
           )}
@@ -71,8 +72,9 @@ export function AdminList<T extends RowData>({
         </div>
       )}
 
-      {(!error || data) && (
-        <>
+      <div className={tableSidebar ? "flex min-h-0 flex-1" : "contents"}>
+        {tableSidebar}
+        {(!error || data) && (
           <DataTable
             table={table}
             loading={isFetching}
@@ -83,9 +85,9 @@ export function AdminList<T extends RowData>({
             onScroll={state.onScroll}
             emptyText={filterCount ? `没有匹配的${entity}，请调整筛选条件` : `暂无${entity}`}
           />
-          <DataTablePagination table={table} pending={!data} />
-        </>
-      )}
+        )}
+      </div>
+      {(!error || data) && <DataTablePagination table={table} pending={!data} />}
     </DataTableLayout>
   );
 }

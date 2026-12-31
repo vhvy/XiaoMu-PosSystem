@@ -2,6 +2,7 @@ import { useRef, useState, type ReactNode, type RefObject } from "react";
 import { useBlocker } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogFooter, DialogTitle } from "#comp/ui/dialog.tsx";
+import { SheetContent } from "#comp/ui/sheet.tsx";
 import {
   AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle
@@ -26,8 +27,9 @@ export interface AdminDialogProps<T> {
 
 export function AdminDialog<T>({
   mutation, title, submitText, successText, getChange, onClose, children, dirty = false,
-  confirmOnClose = true, disabled, destructive, wide, initialFocus
-}: AdminDialogProps<T> & { mutation: UseMutationResult<void, Error, T> }) {
+  confirmOnClose = true, disabled, destructive, wide, initialFocus, drawer
+}: AdminDialogProps<T> & { mutation: UseMutationResult<void, Error, T>; drawer?: boolean }) {
+  const Content = drawer ? SheetContent : DialogContent;
   const pending = mutation.isPending;
   const needsConfirmation = dirty && confirmOnClose;
   const submitting = useRef(false);
@@ -83,8 +85,8 @@ export function AdminDialog<T>({
   const error = mutation.error;
   return (
     <Dialog open onOpenChange={open => { if (!open) requestClose(); }}>
-      <DialogContent
-        className={`flex flex-col gap-0 overflow-hidden ${wide ? "max-w-2xl" : "max-w-md"}`}
+      <Content
+        className={drawer ? undefined : `flex flex-col gap-0 overflow-hidden ${wide ? "max-w-2xl" : "max-w-md"}`}
         showCloseButton={!pending}
         initialFocus={() => {
           // 挂载时立即聚焦输入框或取消按钮，避免连续按键再次触发工具栏。
@@ -97,13 +99,16 @@ export function AdminDialog<T>({
           {dirty && <span className="shrink-0 text-xs font-normal">（未保存）</span>}
         </DialogTitle>
         <form
-          className="flex min-h-0 flex-col"
+          className={drawer ? "flex min-h-0 flex-1 flex-col" : "flex min-h-0 flex-col"}
+          onKeyDown={event => {
+            if (event.key === "Enter" && event.nativeEvent.isComposing) event.preventDefault();
+          }}
           onSubmit={event => {
             event.preventDefault();
             submit();
           }}
         >
-          <div className="-mx-4 min-h-0 overflow-auto px-4 py-4">
+          <div className={`-mx-4 min-h-0 overflow-auto px-4 py-4 ${drawer ? "flex-1" : ""}`}>
             <fieldset disabled={pending} inert={pending} className="min-w-0">
               {children}
             </fieldset>
@@ -138,7 +143,7 @@ export function AdminDialog<T>({
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
-      </DialogContent>
+      </Content>
     </Dialog>
   );
 }
